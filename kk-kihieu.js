@@ -64,6 +64,7 @@
       s = s.replace(/([=(+\-:×·*/] ?|\d)căn (?=\d)/g, "$1√");
       if (!/^NC-PT-10$|SINH|HOA/.test(ma)) s = s.replace(/(?<![\p{L}\-])(\d{0,2} ?)pi(?![\p{L}\-])/gu, "$1π");
       if (/-(TOAN|LI|HOA|KHTN)-|^NC-(CS|PT|DH|THS)|^NCQ-(CS|PT)|^DH-(TK|TN|KT|KTXD|MT)$|^QT-DH-(DS|GT)|^PT-CN/.test(ma)) s = chiSoChu(s, THUONG);
+      if (/-(KHTN|LI)-/.test(ma)) s = s.replace(/(?<![\p{L}\d])igh(?![\p{L}\d])/gu, "i" + duoi("gh"));   /* góc tới hạn */
       if (TOAN) s = chiSoChu(s, HOAT); else if (/-(LI|HOA|KHTN|SINH)-|^NCQ-(CS|PT)|^NC-(CS|PT|DH|THS|TS)|^DH-(TN|KT|SS|TK|XH|MT)$|^QT-DH-XS|^THS-|^TS-NL/.test(ma)) s = /giấy|khổ A/.test(s) ? s : chiSoChu(s, HOAD);
     }
     return TOAN || /^NCQ-TH|^NC-(TH|CS)/.test(ma) ? phanSo(s) : s;
