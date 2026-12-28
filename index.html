@@ -3617,7 +3617,7 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
-  {d:"28/12/2026", t:"all", h:"Bài kiểm tra mới: đủ dạng câu và có Bảng nháp", p:"Phòng thi thử và Trung tâm Kiểm tra có đề tổng hợp 10 điểm từ lớp 3 đến sau đại học: trắc nghiệm, đúng/sai 4 ý, giải toán, suy luận, chứng minh, tìm chỗ sai, tự luận có ý chính và thang chấm. Bảng nháp mở ngay cạnh đề, viết tay, kẻ hình, gõ kí hiệu toán, lưu về máy dưới dạng ảnh hoặc PDF."},
+  {d:"28/12/2026", t:"all", h:"Bài kiểm tra mới: đủ dạng câu và có Bảng nháp", p:"Phòng thi thử và Trung tâm Kiểm tra có đề tổng hợp 10 điểm từ lớp 3 đến sau đại học: trắc nghiệm, đúng/sai 4 ý, giải toán, suy luận, chứng minh, tìm chỗ sai, đọc hiểu, tự luận và bài viết có thang chấm. Bảng nháp mở ngay cạnh đề, viết tay, kẻ hình, gõ kí hiệu toán, lưu về máy dưới dạng ảnh hoặc PDF."},
   {d:"23/12/2026", t:"all", h:"Cập nhật pháp lý, quyền riêng tư và giọng đọc", p:"Trang Pháp lý và Chính sách quyền riêng tư được cập nhật theo Luật Bảo vệ dữ liệu cá nhân năm 2025 và Luật Trí tuệ nhân tạo năm 2025: nói rõ những chỗ KK-EDU có dùng AI, nơi lưu trữ dữ liệu và danh sách thành phần của bên thứ ba kèm giấy phép. Giọng đọc trong bài học dùng giọng tiếng Việt của thiết bị hoặc giọng nam Đám mây. Khi không có giọng nào dùng được, bài học chạy bằng chữ và nút ⚙ chỉ cách có giọng đọc."},
   {d:"18/12/2026", t:"all", h:"Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô", p:"Mỗi bài giảng được soạn thêm một khối Học liệu GIA SƯ SỐ: ba ý cốt lõi, một hoạt động và hai bài tập, một bài theo Chương trình Việt Nam, một bài theo Phương pháp quốc tế. Khối này hiện dần theo từng lô sau khi tác giả đọc, sửa và duyệt; lô đầu gồm 12 bộ sách Mầm non. Phòng luyện có tên mới là Phòng luyện GIA SƯ SỐ. Trang Giới thiệu có thêm mục Nguồn gốc học liệu, ghi rõ căn cứ và cách biên soạn."},
   {d:"18/12/2026", t:"all", h:"Bản 4.0: Phòng luyện GIA SƯ SỐ, bài tập tương tác từ Mầm non đến sau đại học", p:"Mở Phòng luyện GIA SƯ SỐ từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 80 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung học liệu GIA SƯ SỐ."},
@@ -5633,7 +5633,7 @@ async function renderExamList(el, code){
   ${defs.map(d=>{
     const g=examGate(b,pack,d); const prior=mine[d.id];
     const mins=Math.round(d.nQ*EXAM_CFG.secPerQ/60);
-    const badge = prior ? `<span class="badge ok">Chính thức: ${prior.score10} điểm (${prior.pct}%)</span>`
+    const badge = prior ? `<span class="badge ok">Chính thức: ${String(prior.score10).replace(".",",")} điểm (${prior.pct}%)</span>`
       : (g.ok?'<span class="badge gold">Sẵn sàng - lần 1 tính điểm chính thức</span>':'<span class="badge">🔒 Chưa đủ điều kiện</span>');
     return `<div class="card">
       <div class="rowline" style="justify-content:space-between"><h3 style="margin:0">${esc(d.ten)}</h3>${badge}</div>
@@ -5684,9 +5684,9 @@ function thCau(){
   else if(q.k==="num") body=`<div class="fld"><label for="exNum">Nhập đáp số (số thập phân dùng dấu phẩy, phân số viết a/b)</label><input id="exNum" inputmode="decimal" autocomplete="off" value="${a!=null?esc(String(a)):""}"></div>`;
   else{ const ch=Array.isArray(a)?a:[]; body=`<div class="note" style="margin-bottom:6px">Bấm lần lượt theo thứ tự đúng:</div><div class="opts">${q.o.map((c,j)=>{ const k=ch.indexOf(j); return `<button class="opt" data-o="${j}" style="${k>=0?sel:""}">${k>=0?"("+(k+1)+") ":""}${esc(c)}</button>`; }).join("")}</div><button class="btn ghost sm" id="exOrdReset">Chọn lại thứ tự</button>`; }
   host.innerHTML=`<div class="rowline" style="justify-content:space-between"><span class="badge">Câu ${i+1}/${EX.qs.length} · Phần ${["I","II","III","IV","V","VI"][ph]||""}. ${esc((EX.th.phan[ph]||{}).ten||KKThi.TEN[q.k])} · ${KKThi.so(q.d)} điểm</span><button class="btn ghost sm" id="exFlag">${EX.co[i]?"Bỏ đánh dấu ⚑":"Đánh dấu xem lại ⚑"}</button></div>
-  <h3 style="margin:12px 0;line-height:1.55;white-space:pre-wrap">${moi?KKThi.de(q):esc(q.h)}</h3>${body}
+  <div style="margin-top:12px">${KKThi.baiDoc(EX.th.vanban,q)}</div><h3 style="margin:12px 0;line-height:1.55;white-space:pre-wrap">${moi?KKThi.de(q):esc(q.h)}</h3>${body}
   <div class="mrow" style="margin-top:14px"><button class="btn ghost" id="exPrev" ${i===0?"disabled":""}>← Câu trước</button><button class="btn" id="exNext">${i===EX.qs.length-1?"Về bảng câu hỏi":"Câu sau →"}</button></div>`;
-  const dat=v=>{ EX.ans[i]=v; thLuu(); thLuoi(); };
+  KKThi.ganBaiDoc(host); const dat=v=>{ EX.ans[i]=v; thLuu(); thLuoi(); };
   if(moi) KKThi.gan(host,q,()=>EX.ans[i]===undefined?null:EX.ans[i],dat,()=>EX.viet[i]||"",v=>{ EX.viet[i]=v; thLuu(); thLuoi(); });
   host.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{ dat(Number(x.dataset.a)); thCau(); }); host.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{ dat(x.dataset.t==="true"); thCau(); });
   host.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>{ const A=Array.isArray(EX.ans[i])?EX.ans[i].slice():[], j=Number(x.dataset.o); if(!A.includes(j)) A.push(j); dat(A); thCau(); });
@@ -5704,10 +5704,10 @@ async function thNop(auto){
   if(E.official) await saveExamResult(E.b.code, E.def.id, res); EX=null; R.viet=E.viet; showExamResult(E.b, E.pack, E.def, res, false); thKetQua(E, R, res); if(auto) toast("Hết giờ - hệ thống đã tự nộp bài");
 }
 function thKetQua(E, R, res){
-  const v=$("#view"), ghi=v.querySelector("[data-khongde]"); if(ghi) ghi.remove(); const hop=document.createElement("div");
+  const v=$("#view"), ghi=v.querySelector("[data-khongde]"); if(ghi) ghi.remove(); const hop=document.createElement("div"), daDoc={}, bd=d=>{ if(!d.vb||daDoc[d.vb]) return ""; daDoc[d.vb]=1; return `<div style="margin-top:12px">${KKThi.baiDoc(R.vanban,d,1)}</div>`; };
   hop.innerHTML=`<div class="card" style="margin-top:16px" id="thTu"></div><div class="card" style="margin-top:16px"><h3 style="margin-top:0">Theo dạng câu</h3>${R.byType.map(t=>{ const p=t.pct; return `<div style="margin:7px 0"><div class="rowline" style="justify-content:space-between;font-size:.86rem"><span>${esc(t.name)}</span><b>${KKThi.so(t.s)}/${KKThi.so(t.dm)} điểm</b></div><div style="height:8px;border-radius:4px;background:var(--chip);overflow:hidden"><div style="width:${p}%;height:100%;background:${p>=70?"var(--gold)":"#c77"}"></div></div></div>`; }).join("")}<ul class="note" style="padding-left:18px">${R.advice.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
   <div class="card" style="margin-top:16px"><div class="rowline" style="justify-content:space-between"><h3 style="margin:0">Xem lại từng câu (đáp án và lời giải)</h3><button class="btn ghost sm" data-kkn aria-pressed="false">Xem, lưu bảng nháp</button></div>${R.details.map(d=>{ const cu=!KKThi.la(d), tl=x=>x===null||x===undefined||x===""?"(bỏ trống)":d.k==="mcq"?"ABCDEFGH"[x]+". "+esc(d.o[x]):d.k==="tf"?(x===true?"Đúng":"Sai"):d.k==="order"?(Array.isArray(x)?x.map(j=>esc(d.o[j])).join(" → "):"?"):esc(KKThi.so(x));
-    return `<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>${!d.dm?"✎":d.ok?"✅":d.s>0?"◐":"❌"} Câu ${d.no}.</b> ${esc(KKThi.chu(d)).slice(0,140)} <span class="badge">${d.dm?KKThi.so(d.s)+"/"+KKThi.so(d.dm):"tự chấm"}</span></summary><div style="padding:8px 0 0 6px">${cu?`<p>${esc(d.h)}</p><p>Bạn trả lời: ${tl(d.your)}<br>Đáp án: <b>${tl(d.a)}</b></p>${d.g?`<p>💡 ${esc(d.g)}</p>`:""}`:KKThi.xemLai(d,(R.viet||{})[d.no-1])}</div></details>`; }).join("")}</div>`;
+    return `${bd(d)}<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>${!d.dm?"✎":d.ok?"✅":d.s>0?"◐":"❌"} Câu ${d.no}.</b> ${esc(KKThi.chu(d)).slice(0,140)} <span class="badge">${d.dm?KKThi.so(d.s)+"/"+KKThi.so(d.dm):"tự chấm"}</span></summary><div style="padding:8px 0 0 6px">${cu?`<p>${esc(d.h)}</p><p>Bạn trả lời: ${tl(d.your)}<br>Đáp án: <b>${tl(d.a)}</b></p>${d.g?`<p>💡 ${esc(d.g)}</p>`:""}`:KKThi.xemLai(d,(R.viet||{})[d.no-1])}</div></details>`; }).join("")}</div>`;
   while(hop.firstChild) v.appendChild(hop.firstChild);
   KKThi.tuCham($("#thTu"), R, ()=>{ const t=KKThi.diemTu(R); if(E.official&&t.du===t.n){ res.tuCham=t.s; saveExamResult(E.b.code, E.def.id, res); } });
 }
@@ -5865,7 +5865,7 @@ function showExamResult(b, pack, def, res, fromHistory, qs, det){
     <h2 style="margin:0">${esc(def.ten)} · ${esc(b.subject)}</h2></div>
     <button class="more" id="exBack">← Trung tâm Kiểm tra</button></div>
   <div class="statrow" style="margin-bottom:18px">
-    <div class="stat"><b style="font-size:1.6rem;color:${res.pct>=70?"var(--navy)":"#a33"}">${res.score10}</b><span>điểm /10</span></div>
+    <div class="stat"><b style="font-size:1.6rem;color:${res.pct>=70?"var(--navy)":"#a33"}">${String(res.score10).replace(".",",")}</b><span>điểm /10</span></div>
     <div class="stat"><b>${res.correct}/${res.total}</b><span>câu đúng${res.th?" trọn vẹn":` (${res.pct}%)`}</span></div>
     ${res.th?`<div class="stat"><b>${String(res.diem).replace(".",",")}/${String(res.diemMay).replace(".",",")}</b><span>điểm máy chấm${res.tuCham!=null?` · tự chấm ${String(res.tuCham).replace(".",",")}/${String(res.diemTu).replace(".",",")}`:""}</span></div>`:""}
     <div class="stat"><b>${gradeLabel(res.pct,b.level)}</b><span>xếp loại${b.level==="Tiểu học"?" (TH không xếp hạng)":""}</span></div>
@@ -6213,13 +6213,16 @@ function cbKB(){
    acts:[{l:"Vào Kho Tài liệu", go:"tailieu"}]},
   // ===== KIỂM TRA - HỌC BẠ =====
   {id:"thi", chip:"Thi & kiểm tra", k:"thi kiem tra cuoi chuong giua nam cuoi nam de thi lam bai thi vao thi dieu kien du thi",
-   a:`Menu <b>🎓 Kiểm tra</b> → chọn sách → 3 kỳ: Cuối chương, Giữa năm, Thi Cuối năm. Đề rút tự động từ ngân hàng câu hỏi của chính các bài đã học theo ma trận chuẩn (phủ đều chương, 65% nhớ-hiểu, 35% vận dụng), mỗi người một đề trộn riêng, 90 giây/câu. <b>Điều kiện: hoàn thành ≥70% số bài trong phạm vi.</b> Lần làm đầu là điểm chính thức, các lần sau là luyện tập.`,
+   a:`Menu <b>🎓 Kiểm tra</b> → chọn sách → 3 kỳ: Cuối chương, Giữa năm, Thi Cuối năm. Mỗi người một <b>đề tổng hợp 10 điểm</b>, đủ dạng theo từng môn: trắc nghiệm, đúng/sai 4 ý, giải toán, suy luận, chứng minh, đọc hiểu, tự luận, bài viết; làm trong 40 - 120 phút tùy cấp và môn. Mầm non, lớp 1-2 làm đề trắc nghiệm ngắn. <b>Điều kiện: hoàn thành ≥70% số bài trong phạm vi.</b> Lần làm đầu là điểm chính thức, các lần sau là luyện tập.`,
    acts:[{l:"Vào Trung tâm Kiểm tra", go:"thi"}]},
   {id:"ketquathi", k:"ket qua thi phan tich diem sai o dau on tap xem lai bai thi",
-   a:`Nộp bài xong bạn nhận ngay: điểm /10, biểu đồ đúng-sai theo <b>từng chương</b> và theo <b>mức tư duy Bloom</b>, danh sách câu sai kèm nút <b>"ôn lại"</b> đưa về đúng bài - đúng phút, và lời giải chi tiết từng câu.`,
+   a:`Nộp bài xong bạn nhận ngay: điểm /10 của phần máy chấm, biểu đồ đúng-sai theo <b>từng chương</b>, theo <b>mức tư duy Bloom</b> và theo dạng câu, danh sách câu sai kèm nút <b>"ôn lại"</b> đưa về đúng bài, và lời giải chi tiết từng câu. Câu tự luận, bài viết có ý chính và thang chấm để bạn tự chấm hoặc nhờ thầy cô, cha mẹ chấm; máy không cho điểm phần này.`,
    acts:[{l:"Vào Kiểm tra", go:"thi"}]},
   {id:"thithu", chip:"Thi thử miễn phí", k:"thi thu mien phi phong thi thu khong can dang ky de thi thu thi online cham ngay giay chung nhan thi thu 500 kiem tra thu",
-   a:`<b>Phòng thi thử</b> (www.kk-edu.com/thi-thu) miễn phí, <b>không cần đăng ký</b>: gõ tên và năm sinh, hệ thống tự xếp lớp; chọn môn, phạm vi (Giữa kỳ I, Cuối kỳ I, Giữa kỳ II, Cả năm) và hình thức: <b>đề cố định</b> theo ma trận 4 mức độ hoặc <b>thi thích ứng</b>. Chấm ngay ở máy chủ: điểm, so sánh với bạn cùng sách, phân tích theo chương và mức độ, lời giải từng câu, lộ trình ôn 3 ngày và giấy chứng nhận. Tên chỉ lưu trên trình duyệt để in giấy chứng nhận; máy chủ không lưu họ tên, không lưu IP.`,
+   a:`<b>Phòng thi thử</b> (www.kk-edu.com/thi-thu) miễn phí, <b>không cần đăng ký</b>: gõ tên và năm sinh, hệ thống tự xếp lớp; chọn môn, phạm vi (Giữa kỳ I, Cuối kỳ I, Giữa kỳ II, Cả năm) và hình thức: <b>đề tổng hợp</b> 10 điểm đủ dạng câu (từ lớp 3), <b>trắc nghiệm nhanh</b> theo ma trận 4 mức độ hoặc <b>thi thích ứng</b>. Chấm ngay ở máy chủ: điểm, phân tích theo chương và mức độ, lời giải từng câu, lộ trình ôn 3 ngày và giấy chứng nhận. Tên chỉ lưu trên trình duyệt để in giấy chứng nhận; phần viết tự luận và bản nháp chỉ nằm trên thiết bị; máy chủ không lưu họ tên, không lưu IP.`,
+   acts:[{l:"Vào Phòng thi thử", href:"/thi-thu/"}]},
+  {id:"bangnhap", chip:"Bảng nháp", k:"bang nhap giay nhap viet nhap ve hinh khi thi luu nhap anh pdf tai ban nhap ve may lam nhap kiem tra",
+   a:`Mọi bài kiểm tra trên KK-EDU đều có nút <b>Bảng nháp</b>. Bảng mở ngay cạnh đề (trên điện thoại mở ở nửa dưới màn hình): viết bằng chuột, bút hoặc ngón tay, kẻ hình, gõ kí hiệu toán, thêm trang, phóng ra toàn màn hình. Bấm <b>Lưu</b> để tải về máy dưới dạng <b>ảnh PNG</b> hoặc <b>tệp PDF</b>. Trình duyệt giữ 8 bản nháp gần nhất trên thiết bị của bạn để mở lại; bản nháp không gửi lên máy chủ và không bị chấm điểm.`,
    acts:[{l:"Vào Phòng thi thử", href:"/thi-thu/"}]},
   {id:"thichung", k:"thi thich ung cat adaptive de thich ung cau kho dan theo nang luc khoang tin cay ngan hon de co dinh",
    a:`<b>Thi thích ứng</b> (thử nghiệm, trong Phòng thi thử): máy chọn câu tiếp theo theo câu trả lời của em: đúng thì câu khó hơn, sai thì câu vừa sức hơn, và dừng khi đã đo đủ chính xác (tối thiểu 10 câu). Với THCS, THPT, Đại học, bài thường ngắn hơn đề cố định khoảng 10-30%; Tiểu học lớp 3-5 làm đủ 15 câu nhưng câu được chọn vừa sức. Kết quả là điểm quy đổi thang 10 kèm <b>khoảng tin cậy</b>. Không quay lại câu trước; xem lại lời giải từng câu sau khi thi. Không áp dụng cho Mầm non và lớp 1-2.`,
