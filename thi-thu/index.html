@@ -491,8 +491,8 @@ async function start(){
   const b=CAT.find(x=>x.c===S.book); if(!b) return; const kid=PLAN(b.l,b.g).kids; if(S.mode==="cat"&&!kid) return catStart(b); let th=S.mode==="th"&&!kid;
   const btn=$("#go"); btn.disabled=true; btn.textContent="Đang soạn đề...";
   try{
-    const xin=u=>fetch(API+u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({book:S.book,scope:S.scope,pid:pid(),age:S.age,place:S.place.label,ref:ref()})});
-    let r=await xin(th?"/th-start":"/start"); if(th&&(r.status===409||r.status===404)){th=false;r=await xin("/start");toast("Bộ này chưa có đề tổng hợp, chuyển sang đề trắc nghiệm.",3500);}
+    const xin=t=>fetch(API+"/start",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...(t?{th:1}:{}),book:S.book,scope:S.scope,pid:pid(),age:S.age,place:S.place.label,ref:ref()})});
+    let r=await xin(th); if(th&&(r.status===409||r.status===404)){th=false;r=await xin(false);toast("Bộ này chưa có đề tổng hợp, chuyển sang đề trắc nghiệm.",3500);}
     const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error==="rate"?"Bạn thao tác hơi nhanh, đợi một chút rồi thử lại.":"Máy chủ chưa soạn được đề ("+(d.error||r.status)+").");
     S.ex={...d,name:S.name,subject:subjName(b),deadline:Date.now()+d.dur*1000,ans:d.items.map(()=>null),flags:[],sec:d.items.map(()=>0),touched:[],viet:{},cur:0};
     LS.set("run",S.ex); room();
@@ -586,7 +586,7 @@ async function submit(auto){
   const ans=E.items.map((q,j)=>{const a=E.ans[j];return a===undefined?null:a;});
   $("#qc").innerHTML=`<p style="font-size:1.1rem">${auto?"Hết giờ! ":""}Đang chấm bài và phân tích...</p>`;
   for(let k=0;k<3;k++){
-    try{const r=await fetch(API+(E.mode==="th"?"/th-submit":"/submit"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tok:E.tok,ans,sec:E.sec})});
+    try{const r=await fetch(API+"/submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...(E.mode==="th"?{th:1}:{}),tok:E.tok,ans,sec:E.sec})});
       const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||("http "+r.status));
       window.onbeforeunload=null; LS.del("run"); S.res={...d,name:E.name||S.name,subject:E.subject,at:Date.now(),viet:E.viet||{},khoaNhap:"tt-"+(E.t0||E.deadline)}; S.ex=null; LS.set("last",S.res); result(); return;
     }catch(e){ if(k===2){ E.sending=false; $("#qc").innerHTML=`<p>Chưa gửi được bài (${esc(e.message)}). Bài làm vẫn được lưu trên máy.</p><button class="btn pri" id="retry" type="button">Gửi lại</button>`; $("#retry").onclick=()=>submit(auto); } else await new Promise(r=>setTimeout(r,1500*(k+1))); }
