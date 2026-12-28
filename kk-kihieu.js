@@ -1,7 +1,8 @@
 /* KK-EDU GIA SƯ SỐ - TRÌNH BÀY KÍ HIỆU KHOA HỌC trong đề kiểm tra (28/12/2026). © 2026 Nguyễn Duy Điển. Bảo lưu mọi quyền.
    Chỉ đổi cách hiển thị: lũy thừa (10^-3), chỉ số dưới (u_(n+1), log_2 8, x1), công thức và ion (H2SO4, SO4 2-), đơn vị (m2, cm3), dấu nhân, mũi tên, dấu so sánh, căn, số pi, phân số.
    Không đổi dữ liệu, không đổi đáp án. Sách có mã lệnh (Tin học, Công nghệ thông tin...) giữ nguyên các kí hiệu có thể là mã.
-   Dùng:  KKKH.dep(phần tử, mã sách)      KKKH.bien(chuỗi, mã sách) trả về chuỗi có dấu: \uE001 mũ \uE002, \uE003 chỉ số \uE004, \uE005 tử \uE006 mẫu \uE007 */
+   Dùng:  KKKH.dep(phần tử, mã sách)      KKKH.bien(chuỗi, mã sách) trả về chuỗi có dấu: \uE001 mũ \uE002, \uE003 chỉ số \uE004, \uE005 tử \uE006 mẫu \uE007
+         KKKH.dong(chuỗi) đánh dấu chỗ xuống dòng \uE008: lời giải nhiều bước viết liền được tách mỗi bước một dòng */
 (function () {
   "use strict";
   var W = typeof window !== "undefined" ? window : {}; if (W.KKKH) return;
@@ -66,6 +67,7 @@
       if (/-(TOAN|LI|HOA|KHTN)-|^NC-(CS|PT|DH|THS)|^NCQ-(CS|PT)|^DH-(TK|TN|KT|KTXD|MT)$|^QT-DH-(DS|GT)|^PT-CN/.test(ma)) s = chiSoChu(s, THUONG);
       if (/-(KHTN|LI)-/.test(ma)) s = s.replace(/(?<![\p{L}\d])igh(?![\p{L}\d])/gu, "i" + duoi("gh"));   /* góc tới hạn */
       if (/-(KHTN|HOA)-/.test(ma)) s = s.replace(/(?<![\p{L}\d])m(ct|dd|dm)(?![\p{L}\d])/gu, function (x, d) { return "m" + duoi(d); }).replace(/(?<![\p{L}\d])CM(?= ?[=×.])/g, "C" + duoi("M"));   /* khối lượng chất tan, dung dịch; nồng độ mol */
+      if (HOA) s = s.replace(/(?<![\p{L}\d_])(p?)K(C|a|b|w|sp)(?![\p{L}\d_])/gu, function (x, p, d) { return p + "K" + duoi(d); });   /* hằng số cân bằng, hằng số acid, base */
       if (TOAN) s = chiSoChu(s, HOAT); else if (/-(LI|HOA|KHTN|SINH)-|^NCQ-(CS|PT)|^NC-(CS|PT|DH|THS|TS)|^DH-(TN|KT|SS|TK|XH|MT)$|^QT-DH-XS|^THS-|^TS-NL/.test(ma)) s = /giấy|khổ A/.test(s) ? s : chiSoChu(s, HOAD);
     }
     return TOAN || /^NCQ-TH|^NC-(TH|CS)/.test(ma) ? phanSo(s) : s;
@@ -75,12 +77,19 @@
   /* không đụng: ô nhập, mã lệnh, bài viết của người học, số câu, điểm, nhãn nút */
   var BOQUA = "textarea,script,style,svg,code,pre,option,input,.kkh-ps,.kkh-m,.kkh-d,[data-nguyen],.qhead,.qnav,.lv,.badge,.eyebrow,.mrow,.num small,.fld label,.kt-v,.kt-bai,.kt-dan,.kt-pt,.kt-mh,.kt-tong,.kt-vb,.kt-2";
   function css() { if (!document.getElementById("kkKhCss")) { var s = document.createElement("style"); s.id = "kkKhCss"; s.textContent = CSS; document.head.appendChild(s); } }
+  /* lời giải nhiều bước viết liền: mỗi bước một dòng; ngắt dòng có sẵn trong dữ liệu cũng hiện ra */
+  var XD = "\uE008", SAU = /([.!?…)"”]) +(?=(?:Đáp án(?: đúng)?(?: là)?|Đáp số|Thứ tự đúng|Vậy chọn|Vậy đáp án đúng là|Lưu ý|Chú ý|Lỗi hay gặp|Vì sao sai|Sai thường gặp|Sai phổ biến|Các (?:lựa chọn|đáp án)(?: khác| còn lại)? sai|Kiểm tra(?: lại)?|Thử lại|Cách khác|Nhận xét|Kết luận|Bé nhớ) ?:)/g;
+  function dong(s) {
+    if ((s.match(/Bước \d{1,2} ?:/g) || []).length > 1) s = s.replace(/(\S)\s+(?=Bước \d{1,2} ?:)/g, "$1" + XD).replace(SAU, "$1" + XD);
+    return s.indexOf("\n") > 0 ? s.replace(/(\S)\n+(?=\S)/g, "$1" + XD) : s;
+  }
   function nut(s) {
     var goc = document.createDocumentFragment(), ds = [goc], t = "", i, c, e; var xa = function () { if (t) { ds[ds.length - 1].appendChild(document.createTextNode(t)); t = ""; } };
     for (i = 0; i < s.length; i++) {
       c = s[i];
       if (c === M1 || c === D1) { xa(); e = document.createElement(c === M1 ? "sup" : "sub"); e.className = c === M1 ? "kkh-m" : "kkh-d"; ds[ds.length - 1].appendChild(e); ds.push(e); }
       else if (c === M2 || c === D2) { xa(); if (ds.length > 1) ds.pop(); }
+      else if (c === XD) { xa(); ds[ds.length - 1].appendChild(document.createElement("br")); }
       else if (c === P1) { xa(); var a = s.indexOf(P2, i), b = s.indexOf(P3, i), tu = s.slice(i + 1, a), mau = s.slice(a + 1, b); e = document.createElement("span"); e.className = "kkh-ps"; e.setAttribute("role", "img"); e.setAttribute("aria-label", tu + " phần " + mau); [tu, mau].forEach(function (x) { var y = document.createElement("span"); y.textContent = x; e.appendChild(y); }); ds[ds.length - 1].appendChild(e); i = b; }
       else t += c;
     }
@@ -90,7 +99,7 @@
     if (!goc || !document.createTreeWalker) return goc; css();
     var w = document.createTreeWalker(goc, 4, { acceptNode: function (n) { var p = n.parentElement; return p && !p.closest(BOQUA) && n.nodeValue.trim().length > 1 ? 1 : 2; } }), L = [], n;
     while ((n = w.nextNode())) L.push(n);
-    L.forEach(function (x) { try { var s = x.nodeValue, r = bien(s, ma); if (r !== s) x.parentNode.replaceChild(nut(r), x); } catch (e) {} });
+    L.forEach(function (x) { try { var s = x.nodeValue, r = dong(bien(s, ma)); if (r !== s) x.parentNode.replaceChild(nut(r), x); } catch (e) {} });
     return goc;
   }
   /* theo dõi một vùng: nội dung vẽ lại lúc nào cũng được trình bày; ma là mã sách hoặc hàm trả về mã sách */
@@ -98,5 +107,5 @@
     if (!goc) return; var lay = typeof ma === "function" ? ma : function () { return ma; }; if (goc._kkh) goc._kkh.disconnect(); dep(goc, lay());
     if (W.MutationObserver) { goc._kkh = new MutationObserver(function (R) { R.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.nodeType === 1) dep(n, lay()); else if (n.nodeType === 3 && n.parentNode) dep(n.parentNode, lay()); }); }); }); goc._kkh.observe(goc, { childList: true, subtree: true }); }
   }
-  W.KKKH = { dep: dep, bien: bien, theoDoi: theoDoi }; if (typeof module !== "undefined" && module.exports) module.exports = { bien: bien };
+  W.KKKH = { dep: dep, bien: bien, dong: dong, theoDoi: theoDoi }; if (typeof module !== "undefined" && module.exports) module.exports = { bien: bien, dong: dong };
 })();
