@@ -628,7 +628,7 @@ function catShowQ(){
   else if(q.k==="order"){const cur=Array.isArray(a)?a:(E.ordTmp||q.o.map((_,j)=>j));
     body=`<div class="ord"><ol>${cur.map((j,pos)=>`<li><span>${esc(q.o[j])}</span><button type="button" aria-label="Đưa lên" data-up="${pos}" ${pos===0?"disabled":""}>↑</button><button type="button" aria-label="Đưa xuống" data-dn="${pos}" ${pos===cur.length-1?"disabled":""}>↓</button></li>`).join("")}</ol></div>`;}
   $("#qc").innerHTML=`<div class="qhead"><span class="qno">Câu ${E.k}</span>${lvTag(q.b)}<button class="say" type="button" id="say">🔊 Đọc to</button></div>
-    <div class="qtext" id="qt">${esc(q.h)}</div>${body}
+    ${window.KKThi?KKThi.baiDoc(null,q):""}<div class="qtext" id="qt">${esc(q.h)}</div>${body}
     <div class="qnav"><span class="sp"></span><button class="btn sec sm" type="button" id="catSkip">Bỏ qua câu này</button><button class="btn pri sm" type="button" id="catOk" ${a===null&&q.k!=="order"?"disabled":""}>Trả lời, sang câu tiếp →</button></div>`;
   const set=v=>{E.a=v;saveRun();const ok=$("#catOk");if(ok)ok.disabled=(v===null||v==="");};
   $$("#qc [data-v]").forEach(x=>x.onclick=()=>{set(Number(x.dataset.v));$$("#qc [data-v]").forEach(y=>y.setAttribute("aria-checked",y===x));});
