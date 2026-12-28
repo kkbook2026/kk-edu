@@ -2442,5 +2442,9 @@ if(typeof KK!=="undefined"&&KK.authReady!==false) try{kkRenderUser()}catch(e){}
   document.addEventListener('keydown',function(e){ var t=e.target; if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.hasAttribute('onclick')&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(t.tagName)){ e.preventDefault(); t.click(); } });
 })();
 </script>
+<script src="/kk-nhap.js?v=20261228"></script>
+<script>/* Bảng nháp mở song song khi đang thi (28/12/2026). Thi xong vẫn giữ nút nếu có nháp, để lưu ra ảnh hoặc PDF. */
+(function(){ var dang=""; setInterval(function(){ var c=null; try{ c=S.test&&S.test.running?{khoa:"ielts-"+S.test.seed,tieuDe:"IELTS thi thử "+S.test.mode,cau:function(){return S.test?SKN[S.test.cur]:"";}}:null; }catch(e){} var k=c?c.khoa:""; if(k===dang||!window.KKNhap) return; dang=k; if(c){ KKNhap.dat(c); KKNhap.nut(); } else if(!KKNhap.coNoiDung()) KKNhap.go(); },600); })();
+</script>
 </body>
 </html>

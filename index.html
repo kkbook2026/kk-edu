@@ -348,6 +348,7 @@ nav.main button.on{background:var(--navy);color:#fff;font-weight:600}
 .modalwrap{position:fixed;inset:0;background:rgba(10,20,35,.6);backdrop-filter:blur(3px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal{background:var(--card);color:var(--fg);border-radius:var(--r-l);max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .modal h3{margin-top:0}
+html.kkn-phai .modalwrap{right:var(--kkn-w)}html.kkn-duoi .modalwrap{bottom:var(--kkn-h)}html.kkn-phai header.top{margin-right:calc(-1*var(--kkn-w))}html.kkn-phai .consent{right:var(--kkn-w)}html.kkn-phai .toast{left:calc((100vw - var(--kkn-w))/2)}html.kkn-hep .player{grid-template-columns:minmax(0,1fr)!important}   /* Bảng nháp mở song song (28/12/2026) */
 .opts{display:flex;flex-direction:column;gap:8px;margin:14px 0}
 .opt{border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:var(--r-m);padding:11px 14px;text-align:left;cursor:pointer;font-size:.95rem;font-family:var(--font-b);transition:border-color .12s,background .12s}
 .opt:hover{border-color:var(--gold2);background:var(--bg2)}
@@ -1841,6 +1842,7 @@ function kkNotFound(title, msg, back){
 function kkModalAutoClose(){ const host=$("#modalHost"); if(host && host.firstChild && !host.dataset.lock && !(typeof KKC!=="undefined"&&KKC._open)) closeModal(); }
 document.addEventListener("keydown", e=>{
   const host=document.getElementById("modalHost"), m=host&&host.querySelector(".modal");
+  if(m&&e.target.closest&&e.target.closest("#kkNhap")) return;   /* đang dùng Bảng nháp cạnh hộp câu hỏi */
   if(m){
     if(e.key==="Escape" && !host.dataset.lock && !e.defaultPrevented){ e.preventDefault(); closeModal(); return; }
     if(e.key==="Tab"){
@@ -3615,6 +3617,7 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
+  {d:"28/12/2026", t:"all", h:"Bài kiểm tra mới: đủ dạng câu và có Bảng nháp", p:"Phòng thi thử và Trung tâm Kiểm tra có đề tổng hợp 10 điểm từ lớp 3 đến sau đại học: trắc nghiệm, đúng/sai 4 ý, giải toán, suy luận, chứng minh, tìm chỗ sai, tự luận có ý chính và thang chấm. Bảng nháp mở ngay cạnh đề, viết tay, kẻ hình, gõ kí hiệu toán, lưu về máy dưới dạng ảnh hoặc PDF."},
   {d:"23/12/2026", t:"all", h:"Cập nhật pháp lý, quyền riêng tư và giọng đọc", p:"Trang Pháp lý và Chính sách quyền riêng tư được cập nhật theo Luật Bảo vệ dữ liệu cá nhân năm 2025 và Luật Trí tuệ nhân tạo năm 2025: nói rõ những chỗ KK-EDU có dùng AI, nơi lưu trữ dữ liệu và danh sách thành phần của bên thứ ba kèm giấy phép. Giọng đọc trong bài học dùng giọng tiếng Việt của thiết bị hoặc giọng nam Đám mây. Khi không có giọng nào dùng được, bài học chạy bằng chữ và nút ⚙ chỉ cách có giọng đọc."},
   {d:"18/12/2026", t:"all", h:"Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô", p:"Mỗi bài giảng được soạn thêm một khối Học liệu GIA SƯ SỐ: ba ý cốt lõi, một hoạt động và hai bài tập, một bài theo Chương trình Việt Nam, một bài theo Phương pháp quốc tế. Khối này hiện dần theo từng lô sau khi tác giả đọc, sửa và duyệt; lô đầu gồm 12 bộ sách Mầm non. Phòng luyện có tên mới là Phòng luyện GIA SƯ SỐ. Trang Giới thiệu có thêm mục Nguồn gốc học liệu, ghi rõ căn cứ và cách biên soạn."},
   {d:"18/12/2026", t:"all", h:"Bản 4.0: Phòng luyện GIA SƯ SỐ, bài tập tương tác từ Mầm non đến sau đại học", p:"Mở Phòng luyện GIA SƯ SỐ từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 80 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung học liệu GIA SƯ SỐ."},
@@ -4444,7 +4447,7 @@ function openPoll(q,a){
 function openGraded(q,a,review,zone){
   a.seen=true;
   const names={mcq:"Trắc nghiệm",tf:"Đúng - Sai",num:"Điền số",order:"Sắp xếp"};
-  const header=`<div class="eyebrow">${names[q.loai]} · ${q.bloom?("mức "+esc(q.bloom)+" · "):""}${zone==="video"?"trong video":"kiểm tra thành thạo"}</div><h3>${esc(q.hoi)}</h3>`;
+  const header=`<div class="eyebrow">${names[q.loai]} · ${q.bloom?("mức "+esc(({nho:"nhận biết",hieu:"thông hiểu",vandung:"vận dụng",phantich:"phân tích",danhgia:"đánh giá",sangtao:"sáng tạo"})[q.bloom]||q.bloom)+" · "):""}${zone==="video"?"trong video":"kiểm tra thành thạo"}</div><h3>${esc(q.hoi)}</h3>${P.mn?"":`<button type="button" class="btn ghost sm" data-kknap style="margin-bottom:10px">✎ Bảng nháp</button>`}`;
   let bodyHTML="";
   if(q.loai==="mcq") bodyHTML=`<div class="opts" role="group" aria-label="Các lựa chọn">${kkOptOrder(q).map(ix=>`<button class="opt ${P.mn?"big":""}" data-ix="${ix}">${esc(q.lua_chon[ix])}</button>`).join("")}</div>`;
   else if(q.loai==="tf") bodyHTML=`<div class="opts"><button class="opt" data-tf="1">✔ Đúng</button><button class="opt" data-tf="0">✘ Sai</button></div>`;
@@ -5604,7 +5607,7 @@ function viewExams(v){
   v.innerHTML=`
   ${pgHead("exam","Phân hệ 4 · Kiểm tra - Đánh giá","Trung tâm Kiểm tra")}
   <div class="card" style="margin-bottom:16px"><div class="note" style="line-height:1.8">
-    <b>Cách đánh giá của KK-EDU (khoa học đo lường giáo dục):</b> đề được rút tự động từ ngân hàng câu hỏi của chính các bài đã học theo <b>ma trận chuẩn</b> - phủ đều các chương, ~65% câu nhớ-hiểu và ~35% câu vận dụng (thang Bloom). Mỗi học sinh nhận một đề trộn riêng nhưng cùng độ khó. <b>Lần làm đầu là điểm chính thức</b>, các lần sau là luyện tập. Điều kiện dự thi: hoàn thành ≥70% số bài trong phạm vi. Nộp bài mới xem được đáp án, giải thích và gợi ý ôn lại đúng bài - đúng phút.<br>
+    <b>Cách đánh giá của KK-EDU (khoa học đo lường giáo dục):</b> từ lớp 3, mỗi bài là một <b>đề tổng hợp 10 điểm</b>: trắc nghiệm, đúng/sai 4 ý, giải toán hoặc suy luận, chứng minh, tìm chỗ sai và tự luận, tùy môn. Câu hỏi lấy đúng phạm vi bài đã học, phủ nhiều chương; mỗi học sinh một đề riêng theo cùng khung điểm. Máy chấm từng phần điểm; phần tự luận có ý chính và thang chấm để thầy cô, cha mẹ hoặc chính bạn chấm. Có <b>Bảng nháp</b> mở cạnh đề, lưu ra ảnh hoặc PDF. <b>Lần làm đầu là điểm chính thức</b>, các lần sau là luyện tập. Điều kiện dự thi: hoàn thành ≥70% số bài trong phạm vi. Nộp bài mới xem được đáp án, giải thích và gợi ý ôn lại đúng bài - đúng phút.<br>
     <b>Điểm năm học</b> = 30% quá trình + 20% trung bình cuối chương + 20% giữa năm + 30% cuối năm · Đạt ≥70 · Giỏi ≥80 · Xuất sắc ≥90. Tiểu học chỉ ghi nhận Hoàn thành / Hoàn thành tốt, không xếp hạng. Mầm non quan sát, không thi.
   </div></div>
   <div class="alertbox" id="exLuyen">Muốn luyện trước khi kiểm tra? <b>Phòng luyện GIA SƯ SỐ</b> có bài tập sinh mới mỗi lần, hình trực quan và trợ lý gợi ý từng bước, không cần đăng nhập. <a class="btn sm pri" href="/luyen-tap/" style="text-decoration:none;margin-left:6px">Mở Phòng luyện</a></div>
@@ -5625,6 +5628,7 @@ async function renderExamList(el, code){
   const bank=examBank(pack, pack.lessons.map((_,i)=>i));
   el.innerHTML=`
   <div class="note" style="margin-bottom:10px">Ngân hàng của sách: <b>${bank.length}</b> câu hỏi từ ${pack.lessons.length} bài · ${[...new Set(bank.map(x=>x.ch))].length} chương</div>
+  ${(r=>r&&defs.some(d=>d.id===r.defId)?`<div class="alertbox" style="margin-bottom:12px">Bạn đang làm dở <b>${esc(defs.find(d=>d.id===r.defId).ten)}</b>, còn khoảng ${Math.max(1,Math.round((r.han-Date.now())/60000))} phút. <button class="btn sm pri" id="exTiep">Làm tiếp</button></div>`:"")(thDo(code))}
   <div class="grid bk">
   ${defs.map(d=>{
     const g=examGate(b,pack,d); const prior=mine[d.id];
@@ -5633,7 +5637,7 @@ async function renderExamList(el, code){
       : (g.ok?'<span class="badge gold">Sẵn sàng - lần 1 tính điểm chính thức</span>':'<span class="badge">🔒 Chưa đủ điều kiện</span>');
     return `<div class="card">
       <div class="rowline" style="justify-content:space-between"><h3 style="margin:0">${esc(d.ten)}</h3>${badge}</div>
-      <div class="note" style="margin:8px 0">${esc(d.moTa||("Phạm vi: "+d.scope.length+" bài"))} · <b>${Math.min(d.nQ,examBank(pack,d.scope).length)} câu</b> · ${mins} phút · trộn đề riêng từng người</div>
+      <div class="note" style="margin:8px 0">${esc(d.moTa||("Phạm vi: "+d.scope.length+" bài"))} · ${thPhut(b)?`<b>đề tổng hợp 10 điểm</b> · ${thPhut(b)} phút · có tự luận, Bảng nháp`:`<b>${Math.min(d.nQ,examBank(pack,d.scope).length)} câu</b> · ${mins} phút · trộn đề riêng từng người`}</div>
       ${!g.ok?`<div class="alertbox">${esc(g.why)}${g.verify?' <button class="btn sm pri" onclick="openVerifyGate()">Xác thực ngay</button>':""}</div>`:""}
       <div class="mrow">
         ${g.ok?`<button class="btn pri" data-ex="${esc(d.id)}">${prior?"Luyện tập lại":"Vào thi chính thức"}</button>`:""}
@@ -5647,12 +5651,86 @@ async function renderExamList(el, code){
   el.querySelectorAll("button[data-ex]").forEach(x=>x.onclick=()=>startExam(b,pack,defs.find(d=>d.id===x.dataset.ex)));
   el.querySelectorAll("button[data-rv]").forEach(x=>x.onclick=()=>showExamResult(b,pack,defs.find(d=>d.id===x.dataset.rv),myExams(code)[x.dataset.rv],true));
   $("#exSurvey").onclick=()=>openCourseSurvey(b);
+  const tp=$("#exTiep"); if(tp) tp.onclick=()=>{ const r=thDo(code); if(r) thTiep(b,pack,defs.find(d=>d.id===r.defId),r); else renderExamList(el,code); };
+}
+/* ================= ĐỀ TỔNG HỢP TRONG TRUNG TÂM KIỂM TRA + BẢNG NHÁP (28/12/2026) =================
+   Đề do máy chủ soạn và chấm (/api/exam/th-start, th-submit; hub:1 = không ghi thống kê). Máy chủ không trả đề thì dùng đề trắc nghiệm rút từ gói bài học như trước.
+   Phần viết tự luận và bản nháp chỉ nằm trên thiết bị. Điểm chính thức = phần máy chấm quy về thang 10; phần tự chấm ghi riêng. */
+const KKTH_V="20261228";
+function kkCanNhap(){ return Promise.all([window.KKNhap?0:loadScript("/kk-nhap.js?v="+KKTH_V), window.KKThi?0:loadScript("/thi-thu/kk-thi.js?v="+KKTH_V)]).then(()=>!!(window.KKNhap&&window.KKThi)).catch(()=>false); }
+/* nút Bảng nháp ở câu hỏi trong bài học: nạp mô-đun khi bấm lần đầu */
+document.addEventListener("click", async e=>{ const n=e.target.closest&&e.target.closest("[data-kknap]"); if(!n) return; e.preventDefault(); n.disabled=true; const ok=await kkCanNhap(); n.disabled=false;
+  if(!ok){ toast("Chưa mở được bảng nháp, thử lại nhé."); return; } if(KKNhap.dangMo()){ KKNhap.dong(); return; }
+  if(typeof P!=="undefined"&&P&&P.L) KKNhap.dat({khoa:"bai-"+P.L.ma, tieuDe:P.L.bai}); KKNhap.mo(); });
+function thPhut(b){ const g=Number(String(b.grade||"").replace(/\D+/g,""))||0, v=/-(NV|TV)-/.test(b.code||""), l=b.level; return l==="Mầm non"||(l==="Tiểu học"&&g<=2)?0:l==="Tiểu học"?(v?60:40):l==="Trung học cơ sở"?(v?90:60):v?120:75; }
+async function thXin(b, def){
+  if(!window.KK_API||!thPhut(b)) return null;
+  try{ if(!await kkCanNhap()) return null; const ac=new AbortController(), h=setTimeout(()=>ac.abort(),15000);
+    const r=await fetch(window.KK_API+"/exam/th-start",{method:"POST",signal:ac.signal,headers:{"content-type":"application/json"},body:JSON.stringify({book:b.code,scope:def.id,hub:1})}); clearTimeout(h); if(!r.ok) return null;
+    const d=await r.json(); return d&&d.tok&&Array.isArray(d.items)&&d.items.length>=5&&Array.isArray(d.phan)?d:null; }catch(e){ return null; }
+}
+function thLuu(){ if(EX&&EX.th&&!EX.submitted) LS.set("exrun",{code:EX.b.code,uid:S.uid||"",defId:EX.def.id,th:EX.th,ans:EX.ans,viet:EX.viet,co:EX.co,cur:EX.cur,han:EX.han,t0:EX.t0,official:EX.official,tab:EX.tabSwitch}); }
+function thDo(code){ const r=LS.get("exrun",null); if(!r||r.code!==code||r.uid!==(S.uid||"")||!r.th||!(r.han>Date.now()+20000)) return null; return r; }
+async function thTiep(b, pack, def, r){ if(!await kkCanNhap()){ toast("Chưa nạp được phòng thi, thử lại nhé."); return; } EX={b,pack,def,th:r.th,qs:r.th.items,ans:r.ans,viet:r.viet||{},co:r.co||{},cur:r.cur||0,official:r.official&&!myExams(b.code)[def.id],t0:r.t0,han:r.han,left:0,timer:null,tabSwitch:r.tab||0,submitted:false}; runExam(); }
+const thCo=i=>{ const q=EX.qs[i], a=EX.ans[i]; if(KKThi.la(q)) return KKThi.daLam(q,a,EX.viet[i]); return q.k==="order"?Array.isArray(a)&&a.length===q.o.length:!(a===null||a===undefined||a===""); };
+function thLuoi(){ const g=$("#exGrid"); if(!g||!EX) return;
+  g.innerHTML=EX.qs.map((q,i)=>`<button data-g="${i}" aria-label="Câu ${i+1}${thCo(i)?", đã làm":""}${EX.co[i]?", xem lại":""}" style="width:36px;height:36px;border-radius:7px;border:1px solid var(--line);cursor:pointer;font-weight:700;background:${i===EX.cur?"var(--gold)":thCo(i)?"var(--navy)":"var(--card)"};color:${i===EX.cur?"#1d2733":thCo(i)?"var(--card)":"var(--fg2)"}">${EX.co[i]?"⚑":i+1}</button>`).join("");
+  g.querySelectorAll("button").forEach(x=>x.onclick=()=>{ EX.cur=Number(x.dataset.g); thCau(); thLuoi(); }); }
+function thCau(){
+  const host=$("#exQ"); if(!host||!EX) return; const i=EX.cur, q=EX.qs[i], a=EX.ans[i]===undefined?null:EX.ans[i], moi=KKThi.la(q), ph=EX.th.phan.findIndex(p=>p.p===q.phan), sel="border-color:var(--gold);background:var(--chip)"; let body="";
+  if(moi) body=`<div data-kt>${KKThi.than(q,a,EX.viet[i])}</div>`;
+  else if(q.k==="mcq") body=`<div class="opts" role="radiogroup" aria-label="Các lựa chọn">${q.o.map((c,j)=>`<button class="opt" role="radio" aria-checked="${a===j}" data-a="${j}" style="${a===j?sel:""}">${"ABCDEFGH"[j]}. ${esc(c)}</button>`).join("")}</div>`;
+  else if(q.k==="tf") body=`<div class="opts" role="radiogroup" aria-label="Đúng hay sai">${[[true,"Đúng"],[false,"Sai"]].map(([v,t])=>`<button class="opt" role="radio" aria-checked="${a===v}" data-t="${v}" style="${a===v?sel:""}">${t}</button>`).join("")}</div>`;
+  else if(q.k==="num") body=`<div class="fld"><label for="exNum">Nhập đáp số (số thập phân dùng dấu phẩy, phân số viết a/b)</label><input id="exNum" inputmode="decimal" autocomplete="off" value="${a!=null?esc(String(a)):""}"></div>`;
+  else{ const ch=Array.isArray(a)?a:[]; body=`<div class="note" style="margin-bottom:6px">Bấm lần lượt theo thứ tự đúng:</div><div class="opts">${q.o.map((c,j)=>{ const k=ch.indexOf(j); return `<button class="opt" data-o="${j}" style="${k>=0?sel:""}">${k>=0?"("+(k+1)+") ":""}${esc(c)}</button>`; }).join("")}</div><button class="btn ghost sm" id="exOrdReset">Chọn lại thứ tự</button>`; }
+  host.innerHTML=`<div class="rowline" style="justify-content:space-between"><span class="badge">Câu ${i+1}/${EX.qs.length} · Phần ${["I","II","III","IV","V","VI"][ph]||""}. ${esc((EX.th.phan[ph]||{}).ten||KKThi.TEN[q.k])} · ${KKThi.so(q.d)} điểm</span><button class="btn ghost sm" id="exFlag">${EX.co[i]?"Bỏ đánh dấu ⚑":"Đánh dấu xem lại ⚑"}</button></div>
+  <h3 style="margin:12px 0;line-height:1.55;white-space:pre-wrap">${moi?KKThi.de(q):esc(q.h)}</h3>${body}
+  <div class="mrow" style="margin-top:14px"><button class="btn ghost" id="exPrev" ${i===0?"disabled":""}>← Câu trước</button><button class="btn" id="exNext">${i===EX.qs.length-1?"Về bảng câu hỏi":"Câu sau →"}</button></div>`;
+  const dat=v=>{ EX.ans[i]=v; thLuu(); thLuoi(); };
+  if(moi) KKThi.gan(host,q,()=>EX.ans[i]===undefined?null:EX.ans[i],dat,()=>EX.viet[i]||"",v=>{ EX.viet[i]=v; thLuu(); thLuoi(); });
+  host.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{ dat(Number(x.dataset.a)); thCau(); }); host.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{ dat(x.dataset.t==="true"); thCau(); });
+  host.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>{ const A=Array.isArray(EX.ans[i])?EX.ans[i].slice():[], j=Number(x.dataset.o); if(!A.includes(j)) A.push(j); dat(A); thCau(); });
+  const nm=$("#exNum"); if(nm) nm.oninput=()=>dat(nm.value.trim()||null); const rs=$("#exOrdReset"); if(rs) rs.onclick=()=>{ dat(null); thCau(); };
+  $("#exFlag").onclick=()=>{ EX.co[i]=!EX.co[i]; thLuu(); thCau(); thLuoi(); }; $("#exPrev").onclick=()=>{ if(EX.cur>0){ EX.cur--; thCau(); thLuoi(); } }; $("#exNext").onclick=()=>{ if(EX.cur<EX.qs.length-1){ EX.cur++; thCau(); } thLuoi(); };
+}
+async function thNop(auto){
+  const E=EX; if(!E||E.submitted) return; E.submitted=true; clearInterval(E.timer); const host=$("#exQ"); if(host) host.innerHTML=`<p style="font-size:1.05rem">${auto?"Hết giờ! ":""}Đang chấm bài...</p>`;
+  let R=null; for(let k=0;k<3&&!R;k++){ try{ const r=await fetch(window.KK_API+"/exam/th-submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tok:E.th.tok,ans:E.qs.map((_,i)=>E.ans[i]===undefined?null:E.ans[i]),sec:[]})}); if(!r.ok) throw new Error("http "+r.status); R=await r.json(); }catch(e){ if(k<2) await new Promise(z=>setTimeout(z,1500*(k+1))); } }
+  if(!R){ E.submitted=false; thLuu(); if(host){ host.innerHTML=`<p>Chưa gửi được bài. Bài làm vẫn được lưu trên máy này.</p><button class="btn pri" id="exLai">Gửi lại</button>`; $("#exLai").onclick=()=>thNop(auto); } return; }
+  document.removeEventListener("visibilitychange",exVis); window.onbeforeunload=null; LS.set("exrun",null);
+  const gom=f=>{ const m={}; R.details.forEach(d=>{ if(!d.dm) return; const k=f(d); if(!k) return; m[k]=m[k]||{ok:0,n:0}; m[k].n++; if(d.ok) m[k].ok++; }); return m; }, ma=l=>(E.pack.lessons[l]||{}).ma||"";
+  const res={defId:E.def.id, kind:E.def.kind, ten:E.def.ten, at:new Date().toISOString(), th:1, score10:R.score, pct:Math.round(R.score*10), correct:R.ok, total:R.n, diem:R.diem, diemMay:R.diemMay, diemTu:R.diemTu, byCh:gom(d=>d.l>=0?chapterOf(ma(d.l)):""), byBloom:gom(d=>d.b===1?"nho":d.b===2?"hieu":"vandung"),
+    durationSec:Math.round((Date.now()-E.t0)/1000), tabSwitch:E.tabSwitch, official:E.official, auto:!!auto, wrong:R.details.filter(d=>d.dm&&!d.ok&&d.l>=0).map(d=>({ma:ma(d.l), li:d.l, id:"c"+d.no, t:0}))};
+  if(E.official) await saveExamResult(E.b.code, E.def.id, res); EX=null; R.viet=E.viet; showExamResult(E.b, E.pack, E.def, res, false); thKetQua(E, R, res); if(auto) toast("Hết giờ - hệ thống đã tự nộp bài");
+}
+function thKetQua(E, R, res){
+  const v=$("#view"), ghi=v.querySelector("[data-khongde]"); if(ghi) ghi.remove(); const hop=document.createElement("div");
+  hop.innerHTML=`<div class="card" style="margin-top:16px" id="thTu"></div><div class="card" style="margin-top:16px"><h3 style="margin-top:0">Theo dạng câu</h3>${R.byType.map(t=>{ const p=t.pct; return `<div style="margin:7px 0"><div class="rowline" style="justify-content:space-between;font-size:.86rem"><span>${esc(t.name)}</span><b>${KKThi.so(t.s)}/${KKThi.so(t.dm)} điểm</b></div><div style="height:8px;border-radius:4px;background:var(--chip);overflow:hidden"><div style="width:${p}%;height:100%;background:${p>=70?"var(--gold)":"#c77"}"></div></div></div>`; }).join("")}<ul class="note" style="padding-left:18px">${R.advice.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
+  <div class="card" style="margin-top:16px"><div class="rowline" style="justify-content:space-between"><h3 style="margin:0">Xem lại từng câu (đáp án và lời giải)</h3><button class="btn ghost sm" data-kkn aria-pressed="false">Xem, lưu bảng nháp</button></div>${R.details.map(d=>{ const cu=!KKThi.la(d), tl=x=>x===null||x===undefined||x===""?"(bỏ trống)":d.k==="mcq"?"ABCDEFGH"[x]+". "+esc(d.o[x]):d.k==="tf"?(x===true?"Đúng":"Sai"):d.k==="order"?(Array.isArray(x)?x.map(j=>esc(d.o[j])).join(" → "):"?"):esc(KKThi.so(x));
+    return `<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>${!d.dm?"✎":d.ok?"✅":d.s>0?"◐":"❌"} Câu ${d.no}.</b> ${esc(KKThi.chu(d)).slice(0,140)} <span class="badge">${d.dm?KKThi.so(d.s)+"/"+KKThi.so(d.dm):"tự chấm"}</span></summary><div style="padding:8px 0 0 6px">${cu?`<p>${esc(d.h)}</p><p>Bạn trả lời: ${tl(d.your)}<br>Đáp án: <b>${tl(d.a)}</b></p>${d.g?`<p>💡 ${esc(d.g)}</p>`:""}`:KKThi.xemLai(d,(R.viet||{})[d.no-1])}</div></details>`; }).join("")}</div>`;
+  while(hop.firstChild) v.appendChild(hop.firstChild);
+  KKThi.tuCham($("#thTu"), R, ()=>{ const t=KKThi.diemTu(R); if(E.official&&t.du===t.n){ res.tuCham=t.s; saveExamResult(E.b.code, E.def.id, res); } });
 }
 /* ================= LÀM BÀI THI ================= */
-function startExam(b, pack, def){
+async function startExam(b, pack, def){
   const g=examGate(b,pack,def);
   if(!g.ok&&!S.isAdmin){ toast(g.why); return; }
   const official=g.official!==false && !myExams(b.code)[def.id];
+  const srv=thPhut(b)?(toast("Đang soạn đề..."),await thXin(b,def)):null;
+  if(srv){
+    EX={b, pack, def, th:srv, qs:srv.items, ans:srv.items.map(()=>null), viet:{}, co:{}, cur:0, official, t0:Date.now(), han:0, left:srv.dur, timer:null, tabSwitch:0, submitted:false};
+    modal(`<div class="eyebrow">${official?"THI CHÍNH THỨC - lần làm đầu tiên tính điểm":"Luyện tập - không thay điểm chính thức"}</div>
+    <h3>${esc(def.ten)} · ${esc(b.subject)}</h3>
+    <ul class="note" style="line-height:1.9;padding-left:18px"><li><b>${srv.items.length} câu, 10 điểm, ${Math.round(srv.dur/60)} phút</b> - hết giờ tự nộp bài.</li>
+      ${srv.phan.map((p,i)=>`<li>Phần ${["I","II","III","IV","V","VI"][i]}. ${esc(p.ten)}: ${p.n} câu, ${KKThi.so(p.d)} điểm</li>`).join("")}
+      <li>Điểm ${official?"chính thức ":""}là phần máy chấm, quy về thang 10. Phần tự luận có ý chính và thang chấm để tự chấm sau khi nộp.</li>
+      <li>Có <b>Bảng nháp</b> mở song song, lưu được ra ảnh hoặc PDF. Rời màn hình sẽ được ghi nhận.</li></ul>
+    <div class="mrow"><button class="btn pri" id="exGo">Bắt đầu làm bài</button><button class="btn ghost" id="exNo">Để sau</button></div>`,{lock:true});
+    $("#exNo").onclick=()=>{ EX=null; closeModal(); };
+    $("#exGo").onclick=()=>{ closeModal(); EX.t0=Date.now(); EX.han=EX.t0+srv.dur*1000; thLuu(); runExam(); };
+    return;
+  }
+  await kkCanNhap();
   const bank=examBank(pack, def.scope);
   const seed=seedHash((S.uid||"guest")+"|"+b.code+"|"+def.id+"|"+(official?1:Date.now()));
   const qs=draftExam(bank, def.nQ, seed);
@@ -5676,6 +5754,7 @@ function runExam(){
   window.onbeforeunload=()=>"Đang làm bài thi";
   v.innerHTML=`
   <div class="sec" style="margin-top:20px"><div><div class="eyebrow">${EX.official?"Thi chính thức":"Luyện tập"} · ${esc(EX.b.subject)}</div><h2 style="margin:0">${esc(EX.def.ten)}</h2></div>
+    ${window.KKNhap?`<button class="btn gold" data-kkn aria-pressed="false" style="margin-left:auto;display:inline-flex;align-items:center;gap:8px">${KKNhap.bieuTuong} Bảng nháp</button>`:""}
     <div style="text-align:right"><div class="eyebrow">Thời gian còn lại</div><b id="exClock" style="font-size:1.6rem;color:var(--navy)">--:--</b></div></div>
   <div class="player" style="grid-template-columns:1fr 280px">
     <div class="card" id="exQ"></div>
@@ -5686,8 +5765,9 @@ function runExam(){
       <div class="mrow" style="margin-top:12px"><button class="btn pri" id="exSubmit" style="width:100%">Nộp bài</button></div>
     </div></div>
   </div>`;
+  if(window.KKNhap) KKNhap.dat({khoa:"kt-"+EX.b.code+"-"+EX.def.id+"-"+EX.t0, tieuDe:EX.b.subject+" "+(EX.b.grade||"")+" - "+EX.def.ten, cau:()=>EX?"Câu "+(EX.cur+1):""});
   EX.timer=setInterval(()=>{
-    EX.left--;
+    if(!EX) return; if(EX.th) EX.left=Math.max(0,Math.round((EX.han-Date.now())/1000)); else EX.left--;
     const m=Math.floor(EX.left/60), s=EX.left%60, c=$("#exClock");
     if(c){ c.textContent=m+":"+String(s).padStart(2,"0"); if(EX.left<=60) c.style.color="#a33"; }
     if(EX.left<=0) submitExam(true);
@@ -5697,12 +5777,14 @@ function runExam(){
 }
 function exVis(){ if(document.hidden&&EX&&!EX.submitted) EX.tabSwitch++; }
 function renderExGrid(){
+  if(EX&&EX.th) return thLuoi();
   const g=$("#exGrid"); if(!g||!EX) return;
   g.innerHTML=EX.qs.map((q,i)=>`<button data-g="${i}" style="width:34px;height:30px;border-radius:7px;border:1px solid var(--line);cursor:pointer;font-weight:700;
     background:${i===EX.cur?"var(--gold)":(q.ans!==null?"var(--navy)":"var(--card)")};color:${i===EX.cur?"#1d2733":(q.ans!==null?"#fff":"var(--fg2)")}">${q.flag?"⚑":q.n}</button>`).join("");
   g.querySelectorAll("button").forEach(x=>x.onclick=()=>{ EX.cur=Number(x.dataset.g); renderExQ(); renderExGrid(); });
 }
 function renderExQ(){
+  if(EX&&EX.th) return thCau();
   const host=$("#exQ"); if(!host||!EX) return;
   const Q=EX.qs[EX.cur], q=Q.it.q;
   let body="";
@@ -5735,7 +5817,7 @@ function renderExQ(){
   const orst=$("#exOrdReset"); if(orst) orst.onclick=()=>{ Q.ans=null; renderExQ(); renderExGrid(); };
 }
 function confirmSubmit(){
-  const blank=EX.qs.filter(q=>q.ans===null||q.ans===undefined||(Array.isArray(q.ans)&&q.ans.length<q.opts?.length&&q.it.q.loai==="order")).length;
+  const blank=EX.th?EX.qs.filter((_,i)=>!thCo(i)).length:EX.qs.filter(q=>q.ans===null||q.ans===undefined||(Array.isArray(q.ans)&&q.ans.length<q.opts?.length&&q.it.q.loai==="order")).length;
   modal(`<h3>Nộp bài?</h3><p class="note">${blank?`Còn <b>${blank}</b> câu chưa trả lời. `:""}Nộp rồi không sửa được.</p>
   <div class="mrow"><button class="btn pri" id="sbYes">Nộp bài</button><button class="btn ghost" id="sbNo">Làm tiếp</button></div>`);
   $("#sbNo").onclick=closeModal; $("#sbYes").onclick=()=>{ closeModal(); submitExam(false); };
@@ -5748,6 +5830,7 @@ function exAnswerValue(Q){
   return Q.ans;
 }
 async function submitExam(auto){
+  if(EX&&EX.th) return thNop(auto);
   if(!EX||EX.submitted) return; EX.submitted=true;
   clearInterval(EX.timer); document.removeEventListener("visibilitychange",exVis); window.onbeforeunload=null;
   const det=EX.qs.map(Q=>{ const val=exAnswerValue(Q); const ok=val===null?false:checkAnswer(Q.it.q, val);
@@ -5783,7 +5866,8 @@ function showExamResult(b, pack, def, res, fromHistory, qs, det){
     <button class="more" id="exBack">← Trung tâm Kiểm tra</button></div>
   <div class="statrow" style="margin-bottom:18px">
     <div class="stat"><b style="font-size:1.6rem;color:${res.pct>=70?"var(--navy)":"#a33"}">${res.score10}</b><span>điểm /10</span></div>
-    <div class="stat"><b>${res.correct}/${res.total}</b><span>câu đúng (${res.pct}%)</span></div>
+    <div class="stat"><b>${res.correct}/${res.total}</b><span>câu đúng${res.th?" trọn vẹn":` (${res.pct}%)`}</span></div>
+    ${res.th?`<div class="stat"><b>${String(res.diem).replace(".",",")}/${String(res.diemMay).replace(".",",")}</b><span>điểm máy chấm${res.tuCham!=null?` · tự chấm ${String(res.tuCham).replace(".",",")}/${String(res.diemTu).replace(".",",")}`:""}</span></div>`:""}
     <div class="stat"><b>${gradeLabel(res.pct,b.level)}</b><span>xếp loại${b.level==="Tiểu học"?" (TH không xếp hạng)":""}</span></div>
     <div class="stat"><b>${Math.floor(res.durationSec/60)}:${String(res.durationSec%60).padStart(2,"0")}</b><span>thời gian làm</span></div>
     ${res.tabSwitch?`<div class="stat"><b style="color:#a66b00">${res.tabSwitch}</b><span>lần rời màn hình</span></div>`:""}
@@ -5798,7 +5882,7 @@ function showExamResult(b, pack, def, res, fromHistory, qs, det){
       const L=pack.lessons[w.li]; return `<button class="btn sm" data-ol="${w.li}">📖 ${esc(L?L.bai.slice(0,34):w.ma)}${w.t?" · "+fmtTime(w.t):""}</button>`; }).join("")}</div></div>`:
     `<div class="card" style="margin-top:16px"><h3 style="margin:0">🎉 Tuyệt vời - không sai câu nào!</h3></div>`}
   ${qs?`<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Xem lại từng câu (đáp án + giải thích)</h3><div id="exReview"></div></div>`:
-    `<div class="note" style="margin-top:12px">Bản lưu kết quả không kèm đề (đề trộn mỗi lần) - làm Luyện tập để xem lại dạng câu hỏi.</div>`}`;
+    `<div class="note" data-khongde style="margin-top:12px">Bản lưu kết quả không kèm đề (đề trộn mỗi lần) - làm Luyện tập để xem lại dạng câu hỏi.</div>`}`;
   $("#exBack").onclick=()=>{ S.examBook=b.code; go({name:"thi"}); };
   v.querySelectorAll("[data-ol]").forEach(x=>x.onclick=()=>go({name:"hoc", code:b.code, i:Number(x.dataset.ol)}));
   if(qs){

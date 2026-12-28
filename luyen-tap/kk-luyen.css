@@ -220,3 +220,5 @@ h3{font-size:1rem;margin:0 0 6px;color:var(--navy)}
   .lt-hero{min-height:0;padding-left:0}.lt-hero::before{position:static;display:block;width:60px;height:60px;margin-bottom:8px;border-radius:18px;background-size:40px}}
 @media print{.lt-hero::before,.lt-ba>div::before{display:none}}
 /* KK-HINH:end */
+/* Bảng nháp mở song song (28/12/2026): khung bài hẹp lại thì nút cấp học xếp hai cột, bàn làm bài xếp dọc */
+html.kkn-hep .chips:has(>.chip[data-cap]){grid-template-columns:repeat(2,minmax(0,1fr))}html.kkn-hep .chip[data-cap]{white-space:normal;text-align:left;line-height:1.25}html.kkn-hep .lt-san{grid-template-columns:minmax(0,1fr)}
