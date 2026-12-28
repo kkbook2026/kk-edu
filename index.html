@@ -4459,7 +4459,7 @@ function openGraded(q,a,review,zone){
   const done = a.done;
   modal(`${header}${bodyHTML}
   <div id="qFb">${done?gradedResultHTML(q,a):""}</div>
-  <div class="mrow" id="qActions"></div>`,{lock:true});
+  <div class="mrow" id="qActions"></div>`,{lock:true}); if(!P.mn) kkKH($("#modalHost .modal"), P.code);
   const actions=$("#qActions");
   const renderOrd=()=>{ const el=$("#ordList"); if(!el) return;
     el.innerHTML=a.ord.map((oi,pos)=>`<div class="orditem"><b>${pos+1}.</b> <span>${esc(q.lua_chon[oi])}</span>
@@ -5657,7 +5657,9 @@ async function renderExamList(el, code){
    Đề do máy chủ soạn và chấm (/api/exam/th-start, th-submit; hub:1 = không ghi thống kê). Máy chủ không trả đề thì dùng đề trắc nghiệm rút từ gói bài học như trước.
    Phần viết tự luận và bản nháp chỉ nằm trên thiết bị. Điểm chính thức = phần máy chấm quy về thang 10; phần tự chấm ghi riêng. */
 const KKTH_V="20261228";
-function kkCanNhap(){ return Promise.all([window.KKNhap?0:loadScript("/kk-nhap.js?v="+KKTH_V), window.KKThi?0:loadScript("/thi-thu/kk-thi.js?v="+KKTH_V)]).then(()=>!!(window.KKNhap&&window.KKThi)).catch(()=>false); }
+/* kkKH: trình bày lũy thừa, chỉ số, công thức hóa học, phân số trong bài kiểm tra (kk-kihieu.js); chỉ đổi cách hiển thị */
+function kkKH(el, ma){ if(!el) return; const f=()=>{ try{ if(window.KKKH&&el.isConnected) KKKH.theoDoi(el, ma); }catch(e){} }; if(window.KKKH) f(); else loadScript("/kk-kihieu.js?v="+KKTH_V).then(f).catch(()=>{}); }
+function kkCanNhap(){ return Promise.all([window.KKNhap?0:loadScript("/kk-nhap.js?v="+KKTH_V), window.KKThi?0:loadScript("/thi-thu/kk-thi.js?v="+KKTH_V), window.KKKH?0:loadScript("/kk-kihieu.js?v="+KKTH_V)]).then(()=>!!(window.KKNhap&&window.KKThi)).catch(()=>false); }
 /* nút Bảng nháp ở câu hỏi trong bài học: nạp mô-đun khi bấm lần đầu */
 document.addEventListener("click", async e=>{ const n=e.target.closest&&e.target.closest("[data-kknap]"); if(!n) return; e.preventDefault(); n.disabled=true; const ok=await kkCanNhap(); n.disabled=false;
   if(!ok){ toast("Chưa mở được bảng nháp, thử lại nhé."); return; } if(KKNhap.dangMo()){ KKNhap.dong(); return; }
@@ -5707,9 +5709,10 @@ function thKetQua(E, R, res){
   const v=$("#view"), ghi=v.querySelector("[data-khongde]"); if(ghi) ghi.remove(); const hop=document.createElement("div"), daDoc={}, bd=d=>{ if(!d.vb||daDoc[d.vb]) return ""; daDoc[d.vb]=1; return `<div style="margin-top:12px">${KKThi.baiDoc(R.vanban,d,1)}</div>`; };
   hop.innerHTML=`<div class="card" style="margin-top:16px" id="thTu"></div><div class="card" style="margin-top:16px"><h3 style="margin-top:0">Theo dạng câu</h3>${R.byType.map(t=>{ const p=t.pct; return `<div style="margin:7px 0"><div class="rowline" style="justify-content:space-between;font-size:.86rem"><span>${esc(t.name)}</span><b>${KKThi.so(t.s)}/${KKThi.so(t.dm)} điểm</b></div><div style="height:8px;border-radius:4px;background:var(--chip);overflow:hidden"><div style="width:${p}%;height:100%;background:${p>=70?"var(--gold)":"#c77"}"></div></div></div>`; }).join("")}<ul class="note" style="padding-left:18px">${R.advice.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
   <div class="card" style="margin-top:16px"><div class="rowline" style="justify-content:space-between"><h3 style="margin:0">Xem lại từng câu (đáp án và lời giải)</h3><button class="btn ghost sm" data-kkn aria-pressed="false">Xem, lưu bảng nháp</button></div>${R.details.map(d=>{ const cu=!KKThi.la(d), tl=x=>x===null||x===undefined||x===""?"(bỏ trống)":d.k==="mcq"?"ABCDEFGH"[x]+". "+esc(d.o[x]):d.k==="tf"?(x===true?"Đúng":"Sai"):d.k==="order"?(Array.isArray(x)?x.map(j=>esc(d.o[j])).join(" → "):"?"):esc(KKThi.so(x));
-    return `${bd(d)}<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>${!d.dm?"✎":d.ok?"✅":d.s>0?"◐":"❌"} Câu ${d.no}.</b> ${esc(KKThi.chu(d)).slice(0,140)} <span class="badge">${d.dm?KKThi.so(d.s)+"/"+KKThi.so(d.dm):"tự chấm"}</span></summary><div style="padding:8px 0 0 6px">${cu?`<p>${esc(d.h)}</p><p>Bạn trả lời: ${tl(d.your)}<br>Đáp án: <b>${tl(d.a)}</b></p>${d.g?`<p>💡 ${esc(d.g)}</p>`:""}`:KKThi.xemLai(d,(R.viet||{})[d.no-1])}</div></details>`; }).join("")}</div>`;
+    return `${bd(d)}<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>${!d.dm?"✎":d.ok?"✅":d.s>0?"◐":"❌"} Câu ${d.no}.</b> ${esc(KKThi.chu(d).slice(0,140))} <span class="badge">${d.dm?KKThi.so(d.s)+"/"+KKThi.so(d.dm):"tự chấm"}</span></summary><div style="padding:8px 0 0 6px">${cu?`<p>${esc(d.h)}</p><p>Bạn trả lời: ${tl(d.your)}<br>Đáp án: <b>${tl(d.a)}</b></p>${d.g?`<p>💡 ${esc(d.g)}</p>`:""}`:KKThi.xemLai(d,(R.viet||{})[d.no-1])}</div></details>`; }).join("")}</div>`;
+  if(window.KKKH) hop.querySelectorAll("details").forEach(x=>KKKH.dep(x,E.b.code));
   while(hop.firstChild) v.appendChild(hop.firstChild);
-  KKThi.tuCham($("#thTu"), R, ()=>{ const t=KKThi.diemTu(R); if(E.official&&t.du===t.n){ res.tuCham=t.s; saveExamResult(E.b.code, E.def.id, res); } });
+  KKThi.tuCham($("#thTu"), R, ()=>{ const t=KKThi.diemTu(R); if(E.official&&t.du===t.n){ res.tuCham=t.s; saveExamResult(E.b.code, E.def.id, res); } }); kkKH($("#thTu"), E.b.code);
 }
 /* ================= LÀM BÀI THI ================= */
 async function startExam(b, pack, def){
@@ -5772,7 +5775,7 @@ function runExam(){
     if(c){ c.textContent=m+":"+String(s).padStart(2,"0"); if(EX.left<=60) c.style.color="#a33"; }
     if(EX.left<=0) submitExam(true);
   },1000);
-  $("#exSubmit").onclick=()=>confirmSubmit();
+  $("#exSubmit").onclick=()=>confirmSubmit(); kkKH($("#exQ"), EX.b.code);
   renderExQ(); renderExGrid();
 }
 function exVis(){ if(document.hidden&&EX&&!EX.submitted) EX.tabSwitch++; }

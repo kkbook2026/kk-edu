@@ -383,6 +383,7 @@ footer a{color:var(--lapis)}</style>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <script src="/kk-doc.js?v=20261127"></script>
 <script src="/kk-nhap.js?v=20261228"></script>
+<script src="/kk-kihieu.js?v=20261228"></script>
 <script src="/thi-thu/kk-thi.js?v=20261228"></script>
 <script>
 "use strict";
@@ -403,7 +404,9 @@ function ref(){try{const q=new URLSearchParams(location.search);const r=(q.get("
 const S={name:"",by:0,age:0,place:null,book:null,scope:null,ex:null,res:null,mode:(m=>m==="cat"||m==="fix"?m:"th")(LS.get("mode2","th"))};
 const THP=(l,g,c)=>{const n=Number(String(g||"").replace(/\D+/g,""))||0,v=/-(NV|TV)-/.test(c||"");return l==="Mầm non"||(l==="Tiểu học"&&n<=2)?0:l==="Tiểu học"?(v?60:40):l==="Trung học cơ sở"?(v?90:60):v?120:75;};   /* phút của đề tổng hợp; 0 = lứa tuổi dùng đề có phụ huynh đi cùng */
 /* Bảng nháp mở song song với bài thi */
-function nhap(E){ if(!window.KKNhap||!E) return; KKNhap.dat({khoa:"tt-"+(E.t0||E.deadline),tieuDe:E.subject+" "+E.grade+" - "+E.scopeLabel,cau:()=>{const e=S.ex;return e?"Câu "+(e.mode==="cat"?e.k:e.cur+1):"";}}); }
+/* kiHieu: trình bày lũy thừa, chỉ số, công thức hóa học, phân số trong vùng câu hỏi (chỉ đổi cách hiển thị) */
+function kiHieu(el,ma){if(window.KKKH&&el)KKKH.theoDoi(el,ma);}
+function nhap(E){ kiHieu($("#qc"),E.book); if(!window.KKNhap||!E) return; KKNhap.dat({khoa:"tt-"+(E.t0||E.deadline),tieuDe:E.subject+" "+E.grade+" - "+E.scopeLabel,cau:()=>{const e=S.ex;return e?"Câu "+(e.mode==="cat"?e.k:e.cur+1):"";}}); }
 
 /* ---------- Xếp lớp theo năm sinh (cùng quy tắc trang chủ) ---------- */
 function placement(by){
@@ -702,8 +705,8 @@ function result(){
   <div class="panel rev"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3 style="margin:0;flex:1">Xem lại bài làm và lời giải</h3><label style="font-size:.9rem"><input type="checkbox" id="onlyWrong"> Chỉ câu sai, bỏ trống</label></div><div id="revList" style="margin-top:10px"></div></div>`;
   const drawRev=()=>{const only=$("#onlyWrong").checked, daDoc={}, bd=d=>{if(!d.vb||daDoc[d.vb]||!window.KKThi)return "";daDoc[d.vb]=1;return KKThi.baiDoc(R.vanban,d,1);}; $("#revList").innerHTML=R.details.filter(d=>!only||!d.ok).map(d=>{if(TH&&window.KKThi&&KKThi.la(d)){const nt=!d.dm,bl0=d.dm&&(d.your===null||d.your===undefined||d.your==="");return `${bd(d)}<details class="${nt?"bl":d.ok?"ok":bl0?"bl":"no"}"><summary><span class="st">${nt?"✎":d.ok?"✓":bl0?"-":d.s>0?"~":"✗"}</span><span class="q">Câu ${d.no}. ${esc(KKThi.chu(d))}</span><span class="lv lv${d.b}">${nt?"tự chấm":fmt(d.s)+"/"+fmt(d.dm)}</span></summary><div class="body">${KKThi.xemLai(d,(R.viet||{})[d.no-1])}<p style="color:var(--mute);font-size:.85rem">${KKThi.TEN[d.k]}${d.lessonNo?` · Bài ${d.lessonNo}: ${esc(d.bai)}`:""}</p></div></details>`;} const bl=d.your===null||d.your===""||d.your===undefined;return `${bd(d)}<details class="${d.ok?"ok":bl?"bl":"no"}"><summary><span class="st">${d.ok?"✓":bl?"-":"✗"}</span><span class="q">Câu ${d.no}. ${esc(d.h)}</span><span class="lv lv${d.b}">${LVN[d.b]}</span></summary>
     <div class="body"><p>${esc(d.h)}</p>${d.k==="mcq"?`<p>${d.o.map((o,j)=>`${"ABCDEFGH"[j]}. ${esc(o)}`).join("<br>")}</p>`:""}<p><b>Bạn trả lời:</b> ${esc(ansText(d,d.your))}</p><p><b>Đáp án:</b> ${esc(ansText(d,d.a))}</p>${d.g?`<p><b>Giải thích:</b> ${esc(d.g)}</p>`:""}<p style="color:var(--mute);font-size:.85rem">${d.vb?"Đọc hiểu: "+esc(((R.vanban||{})[d.vb]||{}).ten||""):`Bài ${d.lessonNo}: ${esc(d.bai)}`}${d.t?` · ${d.t} giây`:""}</p></div></details>`;}).join("")||`<p class="note">Không có câu sai. Xuất sắc!</p>`;};
-  $("#onlyWrong").onchange=drawRev; drawRev();
-  if(TH&&window.KKThi) KKThi.tuCham($("#tuCham"),R,()=>LS.set("last",R)); if(window.KKNhap&&R.khoaNhap) KKNhap.dat({khoa:R.khoaNhap,tieuDe:R.subject+" "+R.grade+" - "+R.scopeLabel});
+  $("#onlyWrong").onchange=drawRev; drawRev(); kiHieu($("#revList"),R.book);
+  if(TH&&window.KKThi) KKThi.tuCham($("#tuCham"),R,()=>LS.set("last",R)); kiHieu($("#tuCham"),R.book); if(window.KKNhap&&R.khoaNhap) KKNhap.dat({khoa:R.khoaNhap,tieuDe:R.subject+" "+R.grade+" - "+R.scopeLabel});
   $("#inkq").onclick=()=>{$("#onlyWrong").checked=false;drawRev();$$("#revList details").forEach(d=>d.open=true);if(window.KKNhap)KKNhap.dong();setTimeout(()=>window.print(),120);};
   $("#cert").onclick=cert; $("#share").onclick=share;
   $("#again").onclick=()=>{S.book=R.book;S.scope=R.scope;if(!S.place){S.place=placement(S.by)||{kind:"pick",level:R.level,grade:R.grade,label:R.grade};}start2();};
