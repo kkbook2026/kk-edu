@@ -46,18 +46,22 @@
     return s.split(/(\uE001[^\uE001\uE002]*\uE002)/).map(function (doan, i) { return i % 2 ? doan : doan.replace(PS, function (x, a, b, o) { return NGAY.test(doan.slice(Math.max(0, o - 14), o)) || !+b.replace(/ /g, "") || /^0\d/.test(a) || (+a > 12 && +b <= 12 && /ngày|lễ/i.test(s)) ? x : P1 + a + P2 + b + P3; }); }).join("");
   }
   function chiSoChu(s, re) { return s.replace(re, function (x, he, cum) { return he + cum.replace(/([A-Za-zα-ωθλ])(\d{1,2})/g, function (y, c, n) { return c + duoi(n); }); }); }
-  var THUONG = /(?<![\p{L}\d_])(\d{0,3})((?:[a-wyzα-ω]\d{1,2}){1,4}|x\d{1,2})(?=[xyz]?(?![\p{L}\d]))/gu, HOAD = /(?<![\p{L}\d_])(\d{0,3})((?:[A-Za-wyz][0-4]){2,4}|[ACDEFGHIJLMNPQRSTUVW][0-4])(?=[xyz]?(?![\p{L}\d]))/gu, HOAT = /(?<![\p{L}\d_])(\d{0,3})((?:[FMNPQSV][0-2]){1,4})(?![\p{L}\d])/gu;
+  var THUONG = /(?<![\p{L}\d_])(\d{0,3})((?:[a-wyzα-ω]\d{1,2}){1,4}|x\d{1,2}(?![.,]\d))(?=[xyz]?(?![\p{L}\d]))/gu, HOAD = /(?<![\p{L}\d_])(\d{0,3})((?:[A-Za-wyz][0-4]){2,4}|[ACDEFGHIJLMNPQRSTUVW][0-4])(?=[xyz]?(?![\p{L}\d]))/gu, HOAT = /(?<![\p{L}\d_])(\d{0,3})((?:[FMNPQSV][0-2]|Q3){1,4})(?![\p{L}\d])/gu;
   function bien(s, ma) {
     s = String(s); ma = ma || ""; if (!/[\^_\d]|->|=>|<=|>=|!=|<-|căn|pi| x /.test(s) || /\b(Ellipse|Circle|Hyperbola|Parabola|Segment|Polygon|Slider|Sequence|SUM|AVERAGE|COUNTIFS?|IF|print|range)\(/.test(s)) return s;
     var LENH = /-TIN-|^DH-IT|^QT-DH-(AI|KHDL)|^QT-THS-(ML|CS)/.test(ma), HOA = /-HOA-/.test(ma), hoa = HOA || /KHTN|PT-SINH|^TH-KH-|^NCQ-(CS|PT)|^NC-(CS|PT)|^DH-(MT|NL|SS|TN|SK)$/.test(ma), TOAN = /-TOAN-/.test(ma);
     var CT = !LENH && !/-(TV|NV|TA|LS|DL|AN|MT|GDCD|GDTC|HDTN|DD|LSDL|QPAN|KTPL)-/.test(ma);
+    s = s.replace(/(?<![\p{L}\d])PM ?(2[.,]5|10)(?![\d.,]\d)/gu, function (x, n) { return "PM" + duoi(n); });   /* bụi mịn PM2.5, PM10 */
+    if (/\dx\d/.test(s) && !/(?<![\p{L}\d])x\d/u.test(s)) s = s.replace(/(?<![\p{L}\d.,])(\d{1,4}(?:,\d+)?)x(?=\d)/gu, function (x, a) { return a === "0" ? x : a + "×"; });   /* bảng 2x2, 6x4 + 8x9: phép nhân hoặc cỡ bảng; có x1, x2 đứng riêng thì là ẩn số */
+    if (!LENH) s = s.replace(/(?<![\p{L}\d])([tT])1\/2(?![\d\/])/gu, function (x, t) { return t + duoi("1/2"); });   /* chu kì bán rã */
+    if (/(?<![\p{L}\d])1s[12](?![\p{L}\d])/u.test(s)) s = s.replace(/(?<![\p{L}\d])([1-7][spdf])(\d{1,2})(?![\p{L}\d])/gu, function (x, a, n) { return a + mu(n); });   /* cấu hình electron */
     if (/\d/.test(s)) s = congThuc(s, hoa, HOA, HOA || ma === "DH-TN" || /\[(?:Ar|Ne|He|Kr)\]/.test(s), hoa || /^PT-CN|^DH-(CNKT|SXCB|KT)$/.test(ma));
     if (s.indexOf("^") > 0 && !/(^|[\s"“'(:])=[A-Z(\d]/.test(s)) s = luyThua(s);
     if (s.indexOf("_") > 0) s = LENH ? s.replace(/(?<![\p{L}_])log_(\d+)(?![\p{L}\d_])/gu, function (x, n) { return "log" + duoi(n); }).replace(/(?<![\p{L}\d_])([A-Z])_(\d+)(?![\p{L}\d_])/gu, function (x, c, n) { return c + duoi(n); }) : chiSo(s);
     s = s.replace(/(?<![\p{L}\d_])(km|hm|dam|dm|cm|mm|μm|µm|nm)([23])(?![\p{L}\d])/gu, function (x, d, n) { return d + mu(n); }).replace(/\/(s2|m2|m3)(?![\p{L}\d])/gu, function (x, d) { return "/" + d[0] + mu(d[1]); });
     if (/(?<![\p{L}\d_])m[23](?![\p{L}\d])/u.test(s) && !/(?<![\p{L}\d])m1(?![\p{L}\d])/u.test(s)) s = s.replace(/(?<![\p{L}\d_])m([23])(?![\p{L}\d])(?! *=)/gu, function (x, n) { return "m" + mu(n); });
     s = s.replace(LENH ? /(\d|\)) x (?=\d)/g : NHAN, "$1 × "); s = s.replace(/(?<![\p{L}])((?:AA|Aa|aa|BB|Bb|bb|DD|Dd|dd){1,3}) x (?=AA|Aa|aa|BB|Bb|bb|DD|Dd|dd)/gu, "$1 × "); if (/ x /.test(s) && !/-TA-/.test(ma)) s = nhanChu(s, !LENH && !/^(CS|PT)-TOAN|^DH-(TK|KT|TN)$|^QT-(DH-(GT|DS|XS)|TS-BY)/.test(ma)); if (CT) s = s.replace(/(?<![\p{L}])([A-Za-z]) x (?=[A-Za-z](?![\p{L}]))/gu, "$1 × ");
-    if (!/\bdef |[;{}]\s*$/.test(s)) s = s.replace(/<->/g, "↔").replace(/(?<![\-<])->/g, "→");
+    if (!/\bdef |[;{}]\s*$/.test(s)) s = (/<-(?!>)/.test(s) && /[^<]->/.test(s) ? s.replace(/<-(?!>)/g, "←") : s).replace(/<->/g, "↔").replace(/(?<![\-<])->/g, "→");
     if (!LENH) s = s.replace(/<=>/g, "⇔").replace(/(?<![<>=!])=>/g, "⇒").replace(/([\p{L}\d)\]²³%\uE002\uE004\uE007]) ?(<=|>=|!=) ?(?=-?[\d(√]|căn|-?[A-Za-zα-ω][\d\w]?(?![\p{L}]))/gu, function (x, a, d) { return a + " " + { "<=": "≤", ">=": "≥", "!=": "≠" }[d] + " "; });
     s = s.replace(/(?<![\p{L}])((?:\d|[a-z])?)căn\(/gu, "$1√(");
     if (CT) {
@@ -68,7 +72,7 @@
       if (/-(KHTN|LI)-/.test(ma)) s = s.replace(/(?<![\p{L}\d])igh(?![\p{L}\d])/gu, "i" + duoi("gh"));   /* góc tới hạn */
       if (/-(KHTN|HOA)-/.test(ma)) s = s.replace(/(?<![\p{L}\d])m(ct|dd|dm)(?![\p{L}\d])/gu, function (x, d) { return "m" + duoi(d); }).replace(/(?<![\p{L}\d])CM(?= ?[=×.])/g, "C" + duoi("M"));   /* khối lượng chất tan, dung dịch; nồng độ mol */
       if (HOA) s = s.replace(/(?<![\p{L}\d_])(p?)K(C|a|b|w|sp)(?![\p{L}\d_])/gu, function (x, p, d) { return p + "K" + duoi(d); });   /* hằng số cân bằng, hằng số acid, base */
-      if (TOAN) s = chiSoChu(s, HOAT); else if (/-(LI|HOA|KHTN|SINH)-|^NCQ-(CS|PT)|^NC-(CS|PT|DH|THS|TS)|^DH-(TN|KT|SS|TK|XH|MT)$|^QT-DH-XS|^THS-|^TS-NL/.test(ma)) s = /giấy|khổ A/.test(s) ? s : chiSoChu(s, HOAD);
+      if (TOAN) s = chiSoChu(s, HOAT); else if (/-(LI|HOA|KHTN|SINH)-|^NCQ-(CS|PT)|^NC-(CS|PT|DH|THS|TS)|^DH-(TN|KT|SS|TK|XH|MT)$|^QT-DH-XS|^THS-|^TS-NL/.test(ma)) s = /giấy|(?:khổ|cỡ|poster|áp phích|bản đồ|tờ|trang|in|trên|bảng|một|hai|hồ sơ) A[0-5](?![\p{L}\d])|(?:phage|virus|tế bào) T\d/iu.test(s) || (/(?<![\p{L}\d])A[3-6](?![\p{L}\d])/u.test(s) && !/(?<![\p{L}\d])A[12](?![\p{L}\d])/u.test(s)) ? s : chiSoChu(s, HOAD);   /* A0 đến A6 là khổ giấy, phage T4 là tên gọi */
     }
     return TOAN || /^NCQ-TH|^NC-(TH|CS)/.test(ma) ? phanSo(s) : s;
   }

@@ -313,6 +313,14 @@ nav.main button.on{background:var(--navy);color:#fff;font-weight:600}
 .scene{padding:max(16px,2.6cqw) max(16px,3.2cqw);gap:max(8px,1.2cqw)}
 .scene .sodo{background:#fff;border-radius:10px;padding:max(6px,1cqw);flex:1 1 0;min-height:30%;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .scene .sodo svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block;margin:0 auto}
+/* hình trong bài bấm vào là phóng to (29/12/2026) */
+.scene button.sodo{position:relative;border:0;width:100%;cursor:zoom-in;color:#0f2a4a;font:inherit}
+.scene button.sodo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scene .sodo .ph{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:7px;background:#e7eef0;color:#0f2a4a;display:grid;place-items:center;pointer-events:none}
+.scene .sodo .ph svg{width:16px;height:16px;margin:0}
+.modal.kkph{max-width:min(1180px,96vw);padding:18px}body:has(.modal.kkph) #cbFab{display:none}
+.kkph-h{background:#fff;border-radius:12px;padding:10px;overflow:auto;-webkit-overflow-scrolling:touch}
+.kkph-h svg{display:block;width:100%;min-width:600px;height:auto;max-height:62vh;margin:0 auto}
 @media (max-width:760px){
   .screen:not(:has(video)){aspect-ratio:auto;min-height:56.25vw}
   .scene{padding:16px 16px 18px;gap:8px;overflow:visible}
@@ -1273,7 +1281,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
   
   <section class="board"><div class="wrap hero">
     <div>
-      <div class="kicker"><span>Mô hình giáo dục số thử nghiệm</span><b>phiên bản 4.1</b></div>
+      <div class="kicker"><span>Mô hình giáo dục số thử nghiệm</span><b>phiên bản 4.2</b></div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub"><span>Học bằng video tương tác,</span> <span>từ Nhà trẻ đến Tiến sĩ</span></p>
       <div class="rowline hm-cta">
@@ -1381,7 +1389,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 
   <section class="home-sec">
     <div class="sec"><h2>Có gì mới</h2><a class="more" href="#about_moi" id="hNewsAll">Xem nhật ký cập nhật</a></div>
-    <div class="hm-news"><a class="hm-nw" href="#about_moi"><time datetime="2026-12-28"><b>28</b>tháng 12</time><span>Bài kiểm tra mới: đủ dạng câu và có Bảng nháp</span></a><a class="hm-nw" href="#about_moi"><time datetime="2026-12-23"><b>23</b>tháng 12</time><span>Cập nhật pháp lý, quyền riêng tư và giọng đọc</span></a><a class="hm-nw" href="#about_moi"><time datetime="2026-12-18"><b>18</b>tháng 12</time><span>Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô</span></a></div>
+    <div class="hm-news"><a class="hm-nw" href="#about_moi"><time datetime="2026-12-29"><b>29</b>tháng 12</time><span>Bản 4.2: rà soát toàn bộ bài giảng, hình vẽ và câu hỏi</span></a><a class="hm-nw" href="#about_moi"><time datetime="2026-12-28"><b>28</b>tháng 12</time><span>Bài kiểm tra mới: đủ dạng câu và có Bảng nháp</span></a><a class="hm-nw" href="#about_moi"><time datetime="2026-12-23"><b>23</b>tháng 12</time><span>Cập nhật pháp lý, quyền riêng tư và giọng đọc</span></a></div>
   </section>
 
   <section class="cta-band">
@@ -1404,7 +1412,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 <div id="toastHost"></div>
 <div id="consentHost"></div>
 
-<script defer src="/luyen-tap/kk-khung.js?v=20261218c"></script>
+<script defer src="/luyen-tap/kk-khung.js?v=20261229a"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 "use strict";
@@ -3041,7 +3049,7 @@ function viewHome(v){
   ${S.settings.announcement?`<div class="alertbox" style="margin-top:14px">${esc(S.settings.announcement)}</div>`:""}
   <section class="board"><div class="wrap hero">
     <div>
-      <div class="kicker"><span>Mô hình giáo dục số thử nghiệm</span><b>phiên bản 4.1</b></div>
+      <div class="kicker"><span>Mô hình giáo dục số thử nghiệm</span><b>phiên bản 4.2</b></div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub"><span>Học bằng video tương tác,</span> <span>từ Nhà trẻ đến Tiến sĩ</span></p>
       <div class="rowline hm-cta">
@@ -3617,6 +3625,7 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
+  {d:"29/12/2026", t:"all", h:"Bản 4.2: rà soát toàn bộ bài giảng, hình vẽ và câu hỏi", p:"Rà soát 7.208 bài giảng của 248 bộ sách, chỉnh hơn 5.000 bài: vẽ lại hoặc sắp lại hơn 4.700 hình cho rõ chữ, bổ sung ý còn thiếu, viết lại lời giải cho dễ hiểu, cập nhật số liệu và địa danh theo dữ liệu năm 2025, ghi tên tác giả của các tác phẩm được nhắc tới. Khi học bài, bấm vào hình để phóng to. Câu trắc nghiệm hiện chữ A, B, C, D khi lời giải nhắc tới phương án theo chữ."},
   {d:"28/12/2026", t:"all", h:"Bài kiểm tra mới: đủ dạng câu và có Bảng nháp", p:"Phòng thi thử và Trung tâm Kiểm tra có đề tổng hợp 10 điểm từ lớp 3 đến sau đại học: trắc nghiệm, đúng/sai 4 ý, giải toán, suy luận, chứng minh, tìm chỗ sai, đọc hiểu, tự luận và bài viết có thang chấm. Bảng nháp mở ngay cạnh đề, viết tay, kẻ hình, gõ kí hiệu toán, lưu về máy dưới dạng ảnh hoặc PDF."},
   {d:"23/12/2026", t:"all", h:"Cập nhật pháp lý, quyền riêng tư và giọng đọc", p:"Trang Pháp lý và Chính sách quyền riêng tư được cập nhật theo Luật Bảo vệ dữ liệu cá nhân năm 2025 và Luật Trí tuệ nhân tạo năm 2025: nói rõ những chỗ KK-EDU có dùng AI, nơi lưu trữ dữ liệu và danh sách thành phần của bên thứ ba kèm giấy phép. Giọng đọc trong bài học dùng giọng tiếng Việt của thiết bị hoặc giọng nam Đám mây. Khi không có giọng nào dùng được, bài học chạy bằng chữ và nút ⚙ chỉ cách có giọng đọc."},
   {d:"18/12/2026", t:"all", h:"Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô", p:"Mỗi bài giảng được soạn thêm một khối Học liệu GIA SƯ SỐ: ba ý cốt lõi, một hoạt động và hai bài tập, một bài theo Chương trình Việt Nam, một bài theo Phương pháp quốc tế. Khối này hiện dần theo từng lô sau khi tác giả đọc, sửa và duyệt; lô đầu gồm 12 bộ sách Mầm non. Phòng luyện có tên mới là Phòng luyện GIA SƯ SỐ. Trang Giới thiệu có thêm mục Nguồn gốc học liệu, ghi rõ căn cứ và cách biên soạn."},
@@ -4355,16 +4364,26 @@ function renderScene(){
   const x=sceneAt(P.t);
   if(!x){ el.innerHTML=`<div class="scene"><div class="chu">${esc(P.L.bai)}</div><div class="loi">Bấm nút phát để bắt đầu bài học.</div></div>`; return; }
   const {sc,k}=x;
-  const svg = k&&k.so_do&&P.L._svg&&P.L._svg[k.so_do] ? `<div class="sodo">${P.L._svg[k.so_do]}</div>` : "";
+  const sd = k&&k.so_do&&(P.L.so_do||[]).find(y=>y.id===k.so_do), ta = sd&&(sd.alt||sd.ten)||"";   /* lời mô tả hình cho trình đọc màn hình */
+  const svg = k&&k.so_do&&P.L._svg&&P.L._svg[k.so_do] ? `<button type="button" class="sodo" id="phHinh" aria-haspopup="dialog" title="Bấm để phóng to hình">${ta?P.L._svg[k.so_do].replace(/ aria-label="[^"]*"/,()=>` aria-label="${esc(ta)}"`):P.L._svg[k.so_do]}<span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button>` : "";
   const key = sc.id+"|"+(k?(k.loi||"").slice(0,40):"");
   if(el._key===key) return; el._key=key;
   el.innerHTML = `<div class="scene">
     <div class="phan">${esc(sc.phan||"")} · ${fmtTime(sc.t0)}-${fmtTime(sc.t1)}</div>
     ${k&&k.chu_man_hinh?`<div class="chu">${esc(k.chu_man_hinh)}</div>`:`<div class="chu">${esc(P.L.bai)}</div>`}
     ${svg}
-    ${k&&k.hinh?`<div class="hinh">🎨 ${esc(k.hinh)}</div>`:""}
+    ${k&&k.hinh&&!svg?`<div class="hinh">🎨 ${esc(k.hinh)}</div>`:""}
     ${k&&k.loi?`<div class="loi">${esc(k.loi)}</div>`:""}
   </div>`;
+  if(!P.mn) kkKHMan(el, P.code);
+  const ph=$("#phHinh"); if(ph) ph.onclick=()=>phongHinh(sd);
+}
+/* Phóng to hình của khung đang hiện: bài tạm dừng khi mở, học tiếp khi đóng; trên điện thoại vuốt ngang để xem hết hình (29/12/2026) */
+function phongHinh(sd){
+  const sv=document.querySelector("#screen .sodo svg[role=img]"); if(!sv||!P) return; const dang=P.playing; if(dang) togglePlay();
+  const host=modal(`<h3 style="margin-top:0">${esc(sd&&sd.ten||P.L.bai)}</h3><div class="kkph-h" tabindex="0" role="group" aria-label="Hình phóng to">${sv.outerHTML}</div>${sd&&sd.alt?`<p class="note" style="margin:10px 2px 0">${esc(sd.alt)}</p>`:""}<div class="mrow"><button class="btn pri" id="phDong">Đóng hình</button></div>`);
+  host.querySelector(".modal").classList.add("kkph"); $("#phDong").onclick=closeModal; if(!P.mn) kkKH(host.querySelector(".modal"), P.code);
+  const ob=new MutationObserver(()=>{ if(!host.firstChild){ ob.disconnect(); if(dang&&P&&!P.playing&&P.t<P.dur-0.5) togglePlay(); } }); ob.observe(host,{childList:true});
 }
 function startWatermark(){
   const wm=$("#wm"); if(!wm) return;
@@ -4416,6 +4435,11 @@ function kkOptOrder(q){
   for(let i=id.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=id[i]; id[i]=id[j]; id[j]=t; }
   return id;
 }
+/* Lời giải nhắc chữ cái phương án ("chọn B", "A, C sai"): bài học, sổ ôn tập và trợ giảng hiện chữ cái trước phương án để đối chiếu được (29/12/2026).
+   Không hiện khi chính phương án nói về A, B (điểm, nhóm máu, dự án A và B). */
+const KK_LE=/(^|[^A-Za-zÀ-ỹ])[A-D](?![A-Za-zÀ-ỹ0-9])/;
+function kkCoChu(q){ if(q.loai!=="mcq") return false; const m=String(q.giai_thich||"").match(KK_CHU); return !!m&&KK_LE.test(m[0])&&!(q.lua_chon||[]).some(x=>KK_LE.test(String(x))); }
+const kkChu=(co,ix)=>co?`<b>${"ABCDEF"[ix]}.</b> `:"";
 function checkAnswer(q, val){
   if(q.loai==="mcq") return val===q.dap_an;
   if(q.loai==="tf")  return val===(q.dap_an===true||q.dap_an===1||q.dap_an==="true");
@@ -4450,7 +4474,7 @@ function openGraded(q,a,review,zone){
   const names={mcq:"Trắc nghiệm",tf:"Đúng - Sai",num:"Điền số",order:"Sắp xếp"};
   const header=`<div class="eyebrow">${names[q.loai]} · ${q.bloom?("mức "+esc(({nho:"nhận biết",hieu:"thông hiểu",vandung:"vận dụng",phantich:"phân tích",danhgia:"đánh giá",sangtao:"sáng tạo"})[q.bloom]||q.bloom)+" · "):""}${zone==="video"?"trong video":"kiểm tra thành thạo"}</div><h3>${esc(q.hoi)}</h3>${P.mn?"":`<button type="button" class="btn ghost sm" data-kknap style="margin-bottom:10px">✎ Bảng nháp</button>`}`;
   let bodyHTML="";
-  if(q.loai==="mcq") bodyHTML=`<div class="opts" role="group" aria-label="Các lựa chọn">${kkOptOrder(q).map(ix=>`<button class="opt ${P.mn?"big":""}" data-ix="${ix}">${esc(q.lua_chon[ix])}</button>`).join("")}</div>`;
+  if(q.loai==="mcq") bodyHTML=`<div class="opts" role="group" aria-label="Các lựa chọn">${kkOptOrder(q).map(ix=>`<button class="opt ${P.mn?"big":""}" data-ix="${ix}">${kkChu(!P.mn&&kkCoChu(q),ix)}${esc(q.lua_chon[ix])}</button>`).join("")}</div>`;
   else if(q.loai==="tf") bodyHTML=`<div class="opts"><button class="opt" data-tf="1">✔ Đúng</button><button class="opt" data-tf="0">✘ Sai</button></div>`;
   else if(q.loai==="num") bodyHTML=`<div class="fld" style="margin-top:12px"><label for="numIn">Đáp số của em</label><input id="numIn" inputmode="decimal" placeholder="Ví dụ: 1,25"></div>`;
   else if(q.loai==="order"){
@@ -4591,7 +4615,7 @@ function krShow(){
     if(typeof KKR!=="undefined") KKR.learned("on"); return; }
   const {q,L,it}=S2.qs[S2.i];
   let body="";
-  if(q.loai==="mcq") body=`<div class="opts" role="group" aria-label="Các lựa chọn">${kkOptOrder(q).map(ix=>`<button class="opt" data-ix="${ix}">${esc(q.lua_chon[ix])}</button>`).join("")}</div>`;
+  if(q.loai==="mcq") body=`<div class="opts" role="group" aria-label="Các lựa chọn">${kkOptOrder(q).map(ix=>`<button class="opt" data-ix="${ix}">${kkChu(kkCoChu(q),ix)}${esc(q.lua_chon[ix])}</button>`).join("")}</div>`;
   else if(q.loai==="tf") body=`<div class="opts"><button class="opt" data-tf="1">✔ Đúng</button><button class="opt" data-tf="0">✘ Sai</button></div>`;
   else body=`<div class="fld" style="margin-top:12px"><label for="krNum">Đáp số của em</label><input id="krNum" inputmode="decimal" placeholder="Ví dụ: 1,25"></div><div class="mrow"><button class="btn pri" id="krNumOk">Trả lời</button></div>`;
   modal(`<div class="eyebrow">Sổ ôn tập · câu ${S2.i+1}/${S2.qs.length} · hộp ${Number(it.box)||1}/5</div><div class="note">${esc(L.bai||L.ten||"")}</div><h3>${esc(q.hoi)}</h3>${/^MN-/.test(it.code)?"":`<button type="button" class="btn ghost sm" data-kknap style="margin-bottom:10px">✎ Bảng nháp</button>`}${body}<div id="krFb"></div><div class="mrow" id="krAct"><button class="btn ghost sm" id="krStop">Dừng ôn</button></div>`,{lock:true}); if(!/^MN-/.test(it.code)) kkKH($("#modalHost .modal"), it.code);
@@ -4825,7 +4849,7 @@ function openSurveyMaybe(){
   const item=(k)=> k.loai==="likert5"
     ? `<div><div style="font-size:.92rem;margin-bottom:4px">${esc(k.hoi)}</div><div class="likert" data-id="${esc(k.id)}">${[1,2,3,4,5].map(n=>`<button data-v="${n}">${n}</button>`).join("")}</div></div>`
     : `<div><div style="font-size:.92rem;margin-bottom:4px">${esc(k.hoi)}</div><div class="opts" data-id="${esc(k.id)}">${k.lua_chon.map((c,i)=>`<button class="opt" data-v="${i}">${esc(c)}</button>`).join("")}</div></div>`;
-  modal(`<div class="eyebrow">Khảo sát 30 giây · giúp cải thiện bài học</div><h3>Cảm nhận của em</h3>${ks.map(item).join("")}
+  modal(`<div class="eyebrow">Khảo sát 30 giây · giúp cải thiện bài học</div><h3>Cảm nhận sau bài học</h3>${ks.map(item).join("")}
   <div class="mrow"><button class="btn pri" id="svOk">Gửi & xem kết quả</button><button class="btn ghost sm" id="svSkip">Bỏ qua</button></div>`,{lock:true});
   document.querySelectorAll(".likert").forEach(l=> l.querySelectorAll("button").forEach(b=>b.onclick=()=>{ l.querySelectorAll("button").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); st.survey[l.dataset.id]=Number(b.dataset.v); }));
   document.querySelectorAll(".opts[data-id]").forEach(l=> l.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ l.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); st.survey[l.dataset.id]=Number(b.dataset.v); }));
@@ -4918,7 +4942,7 @@ function initTutor(){
     if(!q){ add("a","Bài này chưa đủ dữ liệu để mình tự ra câu. Em làm các điểm dừng trong video trước nhé."); return; }
     used.add(q.id); cur=q;
     const opts=q.loai==="tf"?["Đúng","Sai"]:q.lua_chon, ordv=q.loai==="tf"||q.gen?opts.map((_,i)=>i):kkOptOrder(q);
-    add("a",`<b>Luyện tập${q.gen?" (điền từ)":" (ôn lại)"}:</b> ${esc(q.hoi)}<div class="topts">${ordv.map(i=>`<button class="tchip topt" data-act="pick" data-i="${i}">${esc(opts[i])}</button>`).join("")}</div><span class="note">Câu luyện tập không tính vào điểm chính thức.</span>`);
+    add("a",`<b>Luyện tập${q.gen?" (điền từ)":" (ôn lại)"}:</b> ${esc(q.hoi)}<div class="topts">${ordv.map(i=>`<button class="tchip topt" data-act="pick" data-i="${i}">${kkChu(!q.gen&&kkCoChu(q),i)}${esc(opts[i])}</button>`).join("")}</div><span class="note">Câu luyện tập không tính vào điểm chính thức.</span>`);
     setChips("");
   }
   function pick(i,btn){
@@ -5657,9 +5681,12 @@ async function renderExamList(el, code){
 /* ================= ĐỀ TỔNG HỢP TRONG TRUNG TÂM KIỂM TRA + BẢNG NHÁP (28/12/2026) =================
    Đề do máy chủ soạn và chấm (/api/exam/start và submit với th:1; hub:1 = không ghi thống kê). Máy chủ không trả đề thì dùng đề trắc nghiệm rút từ gói bài học như trước.
    Phần viết tự luận và bản nháp chỉ nằm trên thiết bị. Điểm chính thức = phần máy chấm quy về thang 10; phần tự chấm ghi riêng. */
-const KKTH_V="20261228";
+const KKTH_V="20261229";
 /* kkKH: trình bày lũy thừa, chỉ số, công thức hóa học, phân số trong bài kiểm tra (kk-kihieu.js); chỉ đổi cách hiển thị */
 function kkKH(el, ma){ if(!el) return; const f=()=>{ try{ if(window.KKKH&&el.isConnected) KKKH.theoDoi(el, ma); }catch(e){} }; if(window.KKKH) f(); else loadScript("/kk-kihieu.js?v="+KKTH_V).then(f).catch(()=>{}); }
+/* màn hình bài giảng: chữ, lời tả hình và lời giảng của khung đang hiện cũng trình bày kí hiệu như trong đề (29/12/2026) */
+function kkKHMan(el, ma){ const ds=[...el.querySelectorAll(".chu,.hinh,.loi")].filter(x=>/[\d^_]|->|=>|<=|>=|căn| x /.test(x.textContent)); if(!ds.length) return;
+  const f=()=>{ if(window.KKKH) ds.forEach(x=>{ try{ if(x.isConnected) KKKH.dep(x, ma); }catch(e){} }); }; if(window.KKKH) f(); else loadScript("/kk-kihieu.js?v="+KKTH_V).then(f).catch(()=>{}); }
 function kkCanNhap(){ return Promise.all([window.KKNhap?0:loadScript("/kk-nhap.js?v="+KKTH_V), window.KKThi?0:loadScript("/thi-thu/kk-thi.js?v="+KKTH_V), window.KKKH?0:loadScript("/kk-kihieu.js?v="+KKTH_V)]).then(()=>!!(window.KKNhap&&window.KKThi)).catch(()=>false); }
 /* nút Bảng nháp ở câu hỏi trong bài học: nạp mô-đun khi bấm lần đầu */
 document.addEventListener("click", async e=>{ const n=e.target.closest&&e.target.closest("[data-kknap]"); if(!n) return; e.preventDefault(); n.disabled=true; const ok=await kkCanNhap(); n.disabled=false;
@@ -6614,7 +6641,7 @@ function viewAdmin(v){
    "Duyệt và phát hành": máy chủ ghi biên bản duyệt vào kho (hồ sơ quá trình sáng tạo), rồi trình duyệt của tác giả đưa gói bài học mới lên Firestore. */
 /* 24/12/2026: bài giảng gốc sửa trong kho chỉ tới người học khi gói bài học được phát hành lại. Danh sách các bộ cần phát hành lại
    và "dấu" của từng bộ do tools/phap-ly/ds_phat_hanh_lai.py của kho nội dung ghi vào giữa hai dấu KK-PHL (không sửa tay). */
-/*KK-PHL*/const KK_PHL={"ngay":"2026-12-23","bo":{"CS-CN-9":"d006a8dd","CS-DL-8":"5274efb2","CS-DL-9":"13019c98","CS-GDCD-7":"8af7ec3a","CS-GDCD-9":"c9fc4f2d","CS-HDTN-9":"3b5a80d6","CS-KHTN-7":"c310c55a","CS-LS-8":"a41f3a93","CS-NV-6":"1ed16ba5","CS-NV-7":"1fc85f49","CS-NV-8":"5ccef11f","CS-NV-9":"e2aac02a","CS-TIN-7":"d8751be0","CS-TIN-9":"80139955","DH-ANQP":"0bd59de6","DH-BC":"7c1b2143","DH-DL":"59446ee5","DH-DVXH":"859849ae","DH-GD":"fa76d507","DH-IT":"8cbf8fc7","DH-KD":"7daa5f81","DH-KT":"c6dd5576","DH-KTXD":"262977ca","DH-MT":"36e8955d","DH-NV":"1994f70e","DH-PL":"a15ff41a","DH-TY":"3038bc6b","DH-XH":"5ba20ccb","MN-NN-34":"f97222b0","MN-NN-45":"d69ce328","MN-NN-56":"1b5711be","MN-NN-NT":"4de58cba","MN-NT-34":"1343c00d","MN-TC-34":"e58ca291","MN-TC-56":"f4a1bce7","MN-TM-34":"2e2d45d7","MN-TM-45":"eb8ee650","MN-TM-56":"70d11a95","MN-TM-NT":"f646c7c5","MN-TX-45":"92584b8e","NC-CS-6":"582ae6f0","NC-CS-9":"bc12f330","NC-TH-2":"b9839dd1","NC-TH-5":"04e344a8","PT-AN-11":"8a1125d7","PT-DL-11":"d58310e1","PT-DL-12":"fe89ce82","PT-HDTN-10":"60caeca5","PT-HDTN-11":"c5262e2e","PT-KTPL-10":"aa6e9e76","PT-KTPL-11":"4d52258f","PT-KTPL-12":"f4a2061a","PT-LS-11":"699e2702","PT-NV-10":"a9f486ee","PT-NV-11":"8ee4f723","PT-NV-12":"cfd6f26f","PT-QPAN-10":"27eda9d0","PT-QPAN-11":"3f023c4e","PT-TIN-10":"1dafcb6d","PT-TIN-11":"19489fb7","QT-DH-AI":"811c9dc5","QT-DH-BV":"811c9dc5","QT-DH-DS":"811c9dc5","QT-DH-GT":"811c9dc5","QT-DH-KHDL":"1137b422","QT-DH-KT":"811c9dc5","QT-DH-VHT":"811c9dc5","QT-DH-XS":"811c9dc5","QT-THS-CS":"c642c7be","QT-THS-HT":"811c9dc5","QT-THS-ML":"811c9dc5","QT-THS-QT":"811c9dc5","QT-TS-AIKH":"811c9dc5","QT-TS-BY":"811c9dc5","QT-TS-GD":"811c9dc5","QT-TS-LN":"811c9dc5","TH-AN-1":"ca995da1","TH-AN-2":"8300cb50","TH-AN-3":"d0f6394c","TH-AN-4":"15fc7e15","TH-AN-5":"1c676d03","TH-DD-3":"d9afa4eb","TH-GDTC-5":"ee2eae9d","TH-HDTN-1":"e3b60e58","TH-HDTN-2":"99385ddc","TH-TA-5":"72cda42d","TH-TNXH-1":"379b39d3","TH-TV-1":"dff4ca2f","TH-TV-2":"7480abcb","TH-TV-3":"1c7e99bd","TH-TV-4":"947e524c","TH-TV-5":"dab7a812","THS-UD":"07046449","TS-NL":"f6441d80"}};/*/KK-PHL*/
+/*KK-PHL*/const KK_PHL={"ngay":"2026-12-29","bo":{"CS-AN-6":"fac272ce","CS-AN-7":"1037db9a","CS-AN-8":"e7921a48","CS-AN-9":"c6202e61","CS-CN-6":"af30801c","CS-CN-7":"8686a748","CS-CN-8":"b94c6476","CS-CN-9":"f79e4e8c","CS-DL-6":"8f9953dd","CS-DL-7":"09471f9c","CS-DL-8":"d37c7bd9","CS-DL-9":"933c64b4","CS-GDCD-6":"70fc8620","CS-GDCD-7":"10e53666","CS-GDCD-8":"35f20b97","CS-GDCD-9":"18da3288","CS-GDTC-6":"ad6b64bc","CS-GDTC-7":"46eae3a4","CS-GDTC-8":"1dfa1d7b","CS-GDTC-9":"2ac62f1a","CS-HDTN-6":"4d01d8ce","CS-HDTN-7":"21c5b727","CS-HDTN-8":"566cbb96","CS-HDTN-9":"ef34b811","CS-KHTN-6":"f2878276","CS-KHTN-7":"bfaf87d0","CS-KHTN-8":"3a3053fb","CS-KHTN-9":"a43f82fe","CS-LS-6":"e01b505f","CS-LS-7":"c93f4e24","CS-LS-8":"6942c94c","CS-LS-9":"12716bcb","CS-MT-6":"f7e2f531","CS-MT-7":"915bd445","CS-MT-8":"bbe24347","CS-MT-9":"2251f52c","CS-NV-6":"975da372","CS-NV-7":"47928a48","CS-NV-8":"021e3785","CS-NV-9":"b53eafcf","CS-TA-6":"f32cb9f3","CS-TA-7":"de500db4","CS-TA-8":"a94d7d36","CS-TA-9":"c8be2a9d","CS-TIN-6":"53d3f5bf","CS-TIN-7":"933c9c0d","CS-TIN-8":"518c5d7e","CS-TIN-9":"2d4d1ca4","CS-TOAN-6":"8bec464e","CS-TOAN-7":"93aa555f","CS-TOAN-8":"2917d000","CS-TOAN-9":"eb763b2d","DH-ANQP":"b780cb97","DH-BC":"3adb2b39","DH-CNKT":"1e511d47","DH-DC":"d67e81d7","DH-DL":"bf4d950f","DH-DVXH":"85f5652f","DH-GD":"1bf29f67","DH-IT":"70975ee0","DH-KD":"6a697ef7","DH-KT":"64667ba0","DH-KTXD":"b787823f","DH-MT":"504d3b9f","DH-NL":"a837ef5d","DH-NT":"68f97f92","DH-NV":"0563d9ba","DH-PL":"8accf834","DH-SK":"ffebf447","DH-SS":"0665794a","DH-SXCB":"cb98bd67","DH-TK":"603aef9f","DH-TN":"0d55785a","DH-TY":"37570ab8","DH-VT":"57b8022c","DH-XH":"e109fd09","MN-NN-34":"8d5a116f","MN-NN-45":"b7656d40","MN-NN-56":"d8196e96","MN-NN-NT":"4198b628","MN-NT-34":"93e9321d","MN-NT-45":"b1e7ca27","MN-NT-56":"1bf8bfc2","MN-NT-NT":"253901d1","MN-TC-34":"447a84b0","MN-TC-45":"f75f6d91","MN-TC-56":"e82b33d1","MN-TC-NT":"a42b3c93","MN-TM-34":"0de6a43f","MN-TM-45":"4fd784f4","MN-TM-56":"661adb1c","MN-TM-NT":"168514b2","MN-TX-34":"b1758b58","MN-TX-45":"52e7cba0","MN-TX-56":"08636d06","MN-TX-NT":"ec94aedf","NC-CS-6":"b6f58366","NC-CS-7":"9a710b80","NC-CS-8":"fe0c2376","NC-CS-9":"67ffc235","NC-DH-1":"5f6a2f0c","NC-DH-2":"b78bd163","NC-DH-3":"80d65c83","NC-DH-4":"b442f0b3","NC-MN":"02f48051","NC-PT-10":"681470e9","NC-PT-11":"2a551af0","NC-PT-12":"01becec8","NC-TH-1":"858c55f4","NC-TH-2":"f37bd028","NC-TH-3":"1938bef9","NC-TH-4":"15d5c8a3","NC-TH-5":"d3247565","NC-THS":"20d1a451","NC-TS":"5ced7a32","NCQ-CS-6":"8d76188c","NCQ-CS-7":"b5ff7488","NCQ-CS-8":"100fcaf4","NCQ-CS-9":"4f26d338","NCQ-PT-10":"03999d37","NCQ-PT-11":"40250ebc","NCQ-PT-12":"0c9fc54e","NCQ-TH-1":"89a03a97","NCQ-TH-2":"8a00b548","NCQ-TH-3":"f2217da3","NCQ-TH-4":"6c356b18","NCQ-TH-5":"205dcc44","PT-AN-10":"927221fc","PT-AN-11":"aa444bba","PT-AN-12":"04f555e3","PT-CN-10":"06a61a03","PT-CN-11":"75feef4c","PT-CN-12":"4cbb3afe","PT-DL-10":"4a78fbdf","PT-DL-11":"46af7480","PT-DL-12":"78a30ac0","PT-GDTC-10":"daec2737","PT-GDTC-11":"d83a2a55","PT-GDTC-12":"dc0aa3dc","PT-HDTN-10":"ea312657","PT-HDTN-11":"ab7f0569","PT-HDTN-12":"4daea50b","PT-HOA-10":"4b578c76","PT-HOA-11":"17d5ac99","PT-HOA-12":"13419a05","PT-KTPL-10":"c4de9897","PT-KTPL-11":"84208955","PT-KTPL-12":"2c63f362","PT-LI-10":"a78456b6","PT-LI-11":"84be8566","PT-LI-12":"70241ad1","PT-LS-10":"ab5455bc","PT-LS-11":"50d40398","PT-LS-12":"5be87ced","PT-MT-10":"c73d8051","PT-MT-11":"72e2852a","PT-MT-12":"5a59090a","PT-NV-10":"968dbab0","PT-NV-11":"5ccb34f8","PT-NV-12":"45ce35be","PT-QPAN-10":"9d59894e","PT-QPAN-11":"bfb6f966","PT-QPAN-12":"39e9e873","PT-SINH-10":"6529d291","PT-SINH-11":"0bbd6f50","PT-SINH-12":"9e8bf10c","PT-TA-10":"9e5868fe","PT-TA-11":"6bd37e98","PT-TA-12":"a9d8e89b","PT-TIN-10":"a7fe2bf1","PT-TIN-11":"2885028a","PT-TIN-12":"0dddfe86","PT-TOAN-10":"d512e7a9","PT-TOAN-11":"6c69eaba","PT-TOAN-12":"a77cad7d","QT-DH-AI":"9c4a8b82","QT-DH-BV":"97a3d674","QT-DH-DS":"c82d21dc","QT-DH-GT":"dc95b705","QT-DH-KHDL":"51c243b0","QT-DH-KT":"755c96c5","QT-DH-VHT":"6027fe31","QT-DH-XS":"a7d42a2f","QT-THS-CS":"44e3c0f4","QT-THS-HT":"dd06edb8","QT-THS-ML":"46f3cf4a","QT-THS-QT":"0ae4157e","QT-TS-AIKH":"5abeb845","QT-TS-BY":"a36f8cd5","QT-TS-GD":"bb39b0f1","QT-TS-LN":"c445934f","TH-AN-1":"4a9a9593","TH-AN-2":"621a9754","TH-AN-3":"d7f92fcd","TH-AN-4":"7961caf1","TH-AN-5":"1a041291","TH-CN-3":"0d1a8e8e","TH-CN-4":"870544b2","TH-CN-5":"9894fd2a","TH-DD-1":"cb30fdd4","TH-DD-2":"51b58770","TH-DD-3":"dbb20290","TH-DD-4":"aef8fa45","TH-DD-5":"965d773f","TH-GDTC-1":"3a39ad4f","TH-GDTC-2":"745873dc","TH-GDTC-3":"c208d434","TH-GDTC-4":"bc46a3ac","TH-GDTC-5":"e070d5cc","TH-HDTN-1":"e678e7fe","TH-HDTN-2":"35032999","TH-HDTN-3":"ac6fbacc","TH-HDTN-4":"e4c2fef3","TH-HDTN-5":"1dc47ef9","TH-KH-4":"fd66f5e9","TH-KH-5":"ab70ddcc","TH-LSDL-4":"5aeb63f1","TH-LSDL-5":"1007bbf4","TH-MT-1":"c958c92a","TH-MT-2":"4fa685a8","TH-MT-3":"4680c5d6","TH-MT-4":"e584e20f","TH-MT-5":"67757162","TH-TA-3":"80295d00","TH-TA-4":"75462f69","TH-TA-5":"82757004","TH-TIN-3":"91888c95","TH-TIN-4":"54ab46cc","TH-TIN-5":"5aa52d04","TH-TNXH-1":"2a4804d0","TH-TNXH-2":"916568df","TH-TNXH-3":"3fb0801a","TH-TOAN-1":"13795e5f","TH-TOAN-2":"75551e42","TH-TOAN-3":"f3a84e7a","TH-TOAN-4":"92bea1c0","TH-TOAN-5":"0215f627","TH-TV-1":"46f9a416","TH-TV-2":"ba2e89de","TH-TV-3":"db43c864","TH-TV-4":"06429453","TH-TV-5":"5b720abc","THS-NC":"0f1ae508","THS-PP":"67ebfd38","THS-UD":"aa62f565","TS-CB":"1c219341","TS-CT":"286657c3","TS-NL":"61ce0014"}};/*/KK-PHL*/
 const PHL={tt:null, busy:false};
 /* Dấu của một gói: băm FNV-1a 32 bit của chuỗi "mã bài@ngày sửa|..." xếp theo mã bài, chỉ tính các bài có trường sua_goc. */
 function gssDau(P){ const a=((P&&P.lessons)||[]).filter(L=>L&&L.sua_goc&&L.sua_goc.ngay).map(L=>L.ma+"@"+L.sua_goc.ngay).sort().join("|"); let h=0x811c9dc5; for(let i=0;i<a.length;i++){ h^=a.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return ("0000000"+h.toString(16)).slice(-8); }

@@ -143,7 +143,7 @@
       '<p><b>Về tác quyền.</b> Quyền tác giả bảo hộ hình thức thể hiện (lời văn, hình vẽ, mã nguồn, video), không bảo hộ ý tưởng hay phương pháp dạy. Với sản phẩm có dùng trí tuệ nhân tạo, Điều 5a Nghị định 17/2023/NĐ-CP (bổ sung bởi Nghị định 134/2026/NĐ-CP, hiệu lực 9/4/2026) nêu ba điều kiện để quyền tác giả phát sinh: con người có đóng góp đáng kể và mang tính quyết định (đưa dữ liệu đầu vào, đặt yêu cầu, đánh giá, chỉnh sửa, quyết định sản phẩm cuối); con người chịu trách nhiệm về nội dung và tính hợp pháp; việc dùng AI không xâm phạm quyền đối với dữ liệu đầu vào. Sản phẩm do AI tạo hoàn toàn thì không phát sinh quyền. Vì vậy mỗi đợt nội dung cần được tác giả rà soát, chỉnh sửa, phê duyệt, và phải lưu lại yêu cầu, bản thảo, các lần sửa (xem Hồ sơ quá trình sáng tạo của bản 4.0 và Quy tắc bản quyền học liệu GIA SƯ SỐ của bản 4.1: mỗi lô có bản nháp, biên bản duyệt và các lần sửa lưu trong kho).</p></div>';
   }
 
-  g.KK5050 = { BAN: "4.1", NGAY: "18/12/2026", LK: LK, NEN: NEN, NHOM: NHOM, CAP: CAP, TEN_CAP: TEN_CAP, CO_BAI: CO_BAI,
+  g.KK5050 = { BAN: "4.2", NGAY: "29/12/2026", LK: LK, NEN: NEN, NHOM: NHOM, CAP: CAP, TEN_CAP: TEN_CAP, CO_BAI: CO_BAI,
     nhomMon: nhomMon, lopCua: lopCua, khung: khung, htmlKhung: htmlKhung, htmlDanChung: htmlDanChung, esc: esc };
   try { if (typeof g.kk5050Ready === "function") g.kk5050Ready(); } catch (e) {}
 })(typeof window !== "undefined" ? window : globalThis);
