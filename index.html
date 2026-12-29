@@ -319,6 +319,10 @@ nav.main button.on{background:var(--navy);color:#fff;font-weight:600}
 .scene .sodo .ph{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:7px;background:#e7eef0;color:#0f2a4a;display:grid;place-items:center;pointer-events:none}
 .scene .sodo .ph svg{width:16px;height:16px;margin:0}
 .modal.kkph{max-width:min(1180px,96vw);padding:18px}body:has(.modal.kkph) #cbFab{display:none}
+.hbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+.hbi{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;font-size:.86rem;color:var(--fg);background:none;border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px;cursor:zoom-in;min-width:0}
+.hbi:hover{border-color:var(--gold)}.hbi:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.hbi b{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.hbv{display:block;background:#fff;border-radius:8px;padding:4px;height:104px}.hbv svg{display:block;width:100%;height:100%}
 .kkph-h{background:#fff;border-radius:12px;padding:10px;overflow:auto;-webkit-overflow-scrolling:touch}
 .kkph-h svg{display:block;width:100%;min-width:600px;height:auto;max-height:62vh;margin:0 auto}
 @media (max-width:760px){
@@ -3625,7 +3629,7 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
-  {d:"29/12/2026", t:"all", h:"Bản 4.2: rà soát toàn bộ bài giảng, hình vẽ và câu hỏi", p:"Rà soát 7.208 bài giảng của 248 bộ sách, chỉnh hơn 5.000 bài: vẽ lại hoặc sắp lại hơn 4.700 hình cho rõ chữ, bổ sung ý còn thiếu, viết lại lời giải cho dễ hiểu, cập nhật số liệu và địa danh theo dữ liệu năm 2025, ghi tên tác giả của các tác phẩm được nhắc tới. Khi học bài, bấm vào hình để phóng to. Câu trắc nghiệm hiện chữ A, B, C, D khi lời giải nhắc tới phương án theo chữ."},
+  {d:"29/12/2026", t:"all", h:"Bản 4.2: rà soát toàn bộ bài giảng, hình vẽ và câu hỏi", p:"Rà soát 7.208 bài giảng của 248 bộ sách, chỉnh hơn 5.000 bài: vẽ lại hoặc sắp lại hơn 4.700 hình cho rõ chữ, bổ sung ý còn thiếu, viết lại lời giải cho dễ hiểu, cập nhật số liệu và địa danh theo dữ liệu năm 2025, ghi tên tác giả của các tác phẩm được nhắc tới. Khi học bài, bấm vào hình để phóng to; mục Hình của bài gom đủ các hình. Câu trắc nghiệm hiện chữ A, B, C, D khi lời giải nhắc tới phương án theo chữ."},
   {d:"28/12/2026", t:"all", h:"Bài kiểm tra mới: đủ dạng câu và có Bảng nháp", p:"Phòng thi thử và Trung tâm Kiểm tra có đề tổng hợp 10 điểm từ lớp 3 đến sau đại học: trắc nghiệm, đúng/sai 4 ý, giải toán, suy luận, chứng minh, tìm chỗ sai, đọc hiểu, tự luận và bài viết có thang chấm. Bảng nháp mở ngay cạnh đề, viết tay, kẻ hình, gõ kí hiệu toán, lưu về máy dưới dạng ảnh hoặc PDF."},
   {d:"23/12/2026", t:"all", h:"Cập nhật pháp lý, quyền riêng tư và giọng đọc", p:"Trang Pháp lý và Chính sách quyền riêng tư được cập nhật theo Luật Bảo vệ dữ liệu cá nhân năm 2025 và Luật Trí tuệ nhân tạo năm 2025: nói rõ những chỗ KK-EDU có dùng AI, nơi lưu trữ dữ liệu và danh sách thành phần của bên thứ ba kèm giấy phép. Giọng đọc trong bài học dùng giọng tiếng Việt của thiết bị hoặc giọng nam Đám mây. Khi không có giọng nào dùng được, bài học chạy bằng chữ và nút ⚙ chỉ cách có giọng đọc."},
   {d:"18/12/2026", t:"all", h:"Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô", p:"Mỗi bài giảng được soạn thêm một khối Học liệu GIA SƯ SỐ: ba ý cốt lõi, một hoạt động và hai bài tập, một bài theo Chương trình Việt Nam, một bài theo Phương pháp quốc tế. Khối này hiện dần theo từng lô sau khi tác giả đọc, sửa và duyệt; lô đầu gồm 12 bộ sách Mầm non. Phòng luyện có tên mới là Phòng luyện GIA SƯ SỐ. Trang Giới thiệu có thêm mục Nguồn gốc học liệu, ghi rõ căn cứ và cách biên soạn."},
@@ -4215,6 +4219,7 @@ async function viewPlayer(v, code, i){
         <div class="rowline" style="justify-content:space-between"><h3 style="margin:0">Điểm số bài học</h3><span class="note">${mn?"Mầm non: quan sát, không chấm điểm":"Trong video 40% · Thành thạo 40% · Tự luận 20%"}</span></div>
         <div id="scorePanel" style="margin-top:10px"></div>
       </div>
+      ${hinhBaiHTML(L)}
     </div>
     <div class="sidepanel">
       <div class="card">
@@ -4241,6 +4246,7 @@ async function viewPlayer(v, code, i){
   </div>
   <div id="gssBox">${gssHTML(L,b)}</div>`;
 
+  v.querySelectorAll("[data-hb]").forEach(b=>b.onclick=()=>{ const s=(L.so_do||[]).find(x=>x.id===b.dataset.hb); if(s) phongHinh(s, L._svg[s.id]); }); if(!mn&&v.querySelector(".hinhbai")) kkKH(v.querySelector(".hinhbai"), code);
   $("#backBk").onclick=()=>go({name:"book", code});
   const nx=$("#nextLess"); if(nx) nx.onclick=()=>go({name:"hoc", code, i:i+1});
   $("#spdBtn").onclick=()=>{ P.speed = P.speed===1?1.5:(P.speed===1.5?2:1); $("#spdBtn").textContent=P.speed+"x"; if(P.video) P.video.playbackRate=P.speed; };
@@ -4378,9 +4384,14 @@ function renderScene(){
   if(!P.mn) kkKHMan(el, P.code);
   const ph=$("#phHinh"); if(ph) ph.onclick=()=>phongHinh(sd);
 }
-/* Phóng to hình của khung đang hiện: bài tạm dừng khi mở, học tiếp khi đóng; trên điện thoại vuốt ngang để xem hết hình (29/12/2026) */
-function phongHinh(sd){
-  const sv=document.querySelector("#screen .sodo svg[role=img]"); if(!sv||!P) return; const dang=P.playing; if(dang) togglePlay();
+/* Đủ các hình của bài, kể cả hình không nằm trong khung nào của bài giảng (29/12/2026) */
+function hinhBaiHTML(L){
+  const ds=(L.so_do||[]).filter(s=>L._svg&&L._svg[s.id]); if(!ds.length) return "";
+  return `<div class="card hinhbai" style="margin-top:14px"><h3 style="margin:0">Hình của bài <span class="note">(${ds.length})</span></h3><div class="hbl">${ds.map(s=>`<button type="button" class="hbi" data-hb="${esc(s.id)}" aria-haspopup="dialog" title="Bấm để phóng to hình"><span class="hbv" aria-hidden="true">${L._svg[s.id]}</span><b>${esc(s.ten||s.id)}</b></button>`).join("")}</div></div>`;
+}
+/* Phóng to hình của khung đang hiện (hoặc hình chọn ở thẻ Hình của bài): bài tạm dừng khi mở, học tiếp khi đóng; trên điện thoại vuốt ngang để xem hết hình (29/12/2026) */
+function phongHinh(sd, svg){
+  if(!P) return; const trong=document.querySelector("#screen .sodo svg[role=img]"), ta=sd&&(sd.alt||sd.ten)||"", sv=svg?{outerHTML:ta?svg.replace(/ aria-label="[^"]*"/,()=>` aria-label="${esc(ta)}"`):svg}:trong; if(!sv) return; const dang=P.playing; if(dang) togglePlay();
   const host=modal(`<h3 style="margin-top:0">${esc(sd&&sd.ten||P.L.bai)}</h3><div class="kkph-h" tabindex="0" role="group" aria-label="Hình phóng to">${sv.outerHTML}</div>${sd&&sd.alt?`<p class="note" style="margin:10px 2px 0">${esc(sd.alt)}</p>`:""}<div class="mrow"><button class="btn pri" id="phDong">Đóng hình</button></div>`);
   host.querySelector(".modal").classList.add("kkph"); $("#phDong").onclick=closeModal; if(!P.mn) kkKH(host.querySelector(".modal"), P.code);
   const ob=new MutationObserver(()=>{ if(!host.firstChild){ ob.disconnect(); if(dang&&P&&!P.playing&&P.t<P.dur-0.5) togglePlay(); } }); ob.observe(host,{childList:true});
@@ -6228,7 +6239,7 @@ function cbKB(){
   {id:"quetqr", chip:"Quét mã QR trong sách", k:"quet ma qr sach pdf ma vach camera quet de mo bai kk-edu player ma bai v-",
    a:`Mỗi bài trong sách có mã QR "Quét để mở bài trong KK-EDU Player". Vào <b>Video Online</b> hoặc <b>Tài liệu</b> → bấm <b>📷 Quét mã QR</b> → bật camera (hoặc chọn ảnh chụp mã, hoặc gõ mã bài như NC-MN.C01.B003) → hệ thống mở đúng bài. Quyền xem vẫn theo đúng lớp/độ tuổi; 10 bài đầu học thử ngay. Link trực tiếp dạng <b>kk-edu.com/?bai=NC-MN.C01.B003</b>.`},
   {id:"phongto", k:"phong to man hinh 2x toan man hinh fullscreen zoom nho qua xem to hinh ve so do",
-   a:`Trong bài học có nút <b>🔍 2x</b> (khung học rộng gấp đôi, cột phụ xuống dưới; mỗi lần mở bài luôn về tỉ lệ chuẩn) và nút <b>⛶</b> xem toàn màn hình (Esc để thoát). Muốn xem rõ một hình trong bài, hãy bấm vào hình đó: hình mở lớn, bài tạm dừng, đóng hình thì học tiếp. Trình đọc Sách PDF cũng có nút ⛶ Toàn màn hình riêng.`},
+   a:`Trong bài học có nút <b>🔍 2x</b> (khung học rộng gấp đôi, cột phụ xuống dưới; mỗi lần mở bài luôn về tỉ lệ chuẩn) và nút <b>⛶</b> xem toàn màn hình (Esc để thoát). Muốn xem rõ một hình trong bài, hãy bấm vào hình đó: hình mở lớn, bài tạm dừng, đóng hình thì học tiếp. Mục Hình của bài ở dưới khung học có đủ các hình. Trình đọc Sách PDF cũng có nút ⛶ Toàn màn hình riêng.`},
   {id:"tocdo", k:"toc do video tua nhanh cham 1.5x 2x speed",
    a:`Nút <b>1x</b> trên thanh điều khiển chuyển vòng 1x → 1,5x → 2x. Giọng đọc AI chỉnh tốc độ riêng trong nút ⚙.`},
   {id:"aitutor", k:"tro giang ai hoi ai giai dap thac mac gia su",
